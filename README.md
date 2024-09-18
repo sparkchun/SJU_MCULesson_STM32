@@ -1,12 +1,17 @@
 # SJU_MCULesson_STM32
 
-#### 介绍
+### 介绍
 STM32F103C8T6单片机课程配套学习资料
 
-#### 软硬件开发平台
-1. 硬件平台
-   核心板：LCKFB-DKX-STM32F103C8T6  
-   
+## 软硬件开发平台
+#### 1. 硬件平台
+   核心板：LCKFB-DKX-STM32F103C8T6   [核心板及学习文档中心](https://wiki.lckfb.com/zh-hans/dkx-stm32f103c8t6/)  
+   扩展板：EKB_SJU_STM32  
+   下载器：DAP-LINK   
+   *逻辑分析仪：nanoDLA 
+#### 2. 软件平台  
+   IDE平台： Keil V5.32  
+   STM32CubeMx
 #### 安装教程
 ![输入图片说明](https://foruda.gitee.com/images/1726110651489212334/8133ecc8_7406524.png "stm32c8t6_pinmap.png")
 1.  xxxx
