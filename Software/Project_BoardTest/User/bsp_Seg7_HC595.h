@@ -21,6 +21,6 @@
 #define HC595_STCLK_L   GPIO_ResetBits(HC595_GPIO_PORT,HC595_ST_GPIO_PIN)   
 #define HC595_STCLK_H   GPIO_SetBits(HC595_GPIO_PORT,HC595_ST_GPIO_PIN)  
 
-void HC595_GPIO_Config(void);
-
+void Seg7_GPIO_Config(void);
+void Seg7Module_SendByte(unsigned char Odat);
 #endif /* _Seg7_HC595_h */

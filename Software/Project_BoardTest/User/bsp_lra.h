@@ -1,6 +1,5 @@
-#ifndef __bsp_lra_H
-#define	__bsp_lra_H
-
+#ifndef _bsp_lra_H
+#define	_bsp_lra_H
 
 #include "stm32f10x.h"
 

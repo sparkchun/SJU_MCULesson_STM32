@@ -1,5 +1,5 @@
-#ifndef __BUZZER_H
-#define	__BUZZER_H
+#ifndef __BSP_BUZZER_H
+#define	__BSP_BUZZER_H
 
 
 #include "stm32f10x.h"
@@ -11,9 +11,9 @@
 #define Buzzer_GPIO_PIN		  GPIO_Pin_1			        /* GPIOÒý½Å */
 
  
-
-
+#define Buzzer_ON  GPIO_SetBits(Buzzer_GPIO_PORT,Buzzer_GPIO_PIN);  // Ïì
+#define Buzzer_OFF GPIO_ResetBits(Buzzer_GPIO_PORT,Buzzer_GPIO_PIN);  // ¾²
 
 void Buzzer_GPIO_Config(void);
 
-#endif /* __BUZZER_H */
+#endif /* __BSP_BUZZER_H */

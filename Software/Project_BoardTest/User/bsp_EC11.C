@@ -56,22 +56,24 @@ void Encoder_GPIO_Config(void)
  * 作       者：LC
  * 备       注：哪一边正转哪一边反转不需要太在意，你说的算
 ******************************************************************/
-char Encoder_Scanf(void)
+int Encoder_Scanf(void)
 {
     static  unsigned char   EC11_A_Last = 1;    //EC11的A引脚上一次的状态 （A相）
     static  unsigned char   EC11_B_Last = 1;     //EC11的B引脚上一次的状态（B相）
     signed char ScanResult = 0;
+	  uint8_t EC11_A_StateNow,EC11_B_StateNow;
     //当A发生跳变时采集B当前的状态，并将B与上一次的状态进行对比。
-    if(GET_Encoder_A_STATE !=EC11_A_Last)
+	  EC11_A_StateNow=GET_Encoder_A_STATE;EC11_B_StateNow=GET_Encoder_B_STATE;
+    if(EC11_A_StateNow !=EC11_A_Last)
     {           //若A 0->1 时，B 1->0 正转；若A 1->0 时，B 0->1 正转；
                 //若A 0->1 时，B 0->1 反转；若A 1->0 时，B 1->0 反转
         if(EC11_A_Last == 0)     //EC11_A和上一次状态相比，为上升沿
         {
             //EC11_B和上一次状态相比，为下降沿
-            if(GET_Encoder_B_STATE == 1)
+            if(EC11_B_StateNow == 1)
                 ScanResult = 1;  //正转
              //EC11_B和上一次状态相比，为上升沿
-            if(GET_Encoder_B_STATE == 0)
+            if(EC11_B_StateNow == 0)
                 ScanResult = -1; //反转   
 						EC11_A_Last=1;
         }
@@ -89,7 +91,7 @@ char Encoder_Scanf(void)
 //        else EC11_A_Last = 1;   //更新编码器上一个状态暂存变量        
         return ScanResult;               //返回值的取值：   0：无动作； 1：正转；  2：反转；
     }
-		EC11_A_Last=GET_Encoder_A_STATE;
+		EC11_A_Last=EC11_A_StateNow;
     return 0;
 }
 
@@ -103,18 +105,18 @@ char Encoder_Scanf(void)
 ******************************************************************/
 unsigned char Encoder_KEY_Scanf(void)
 {
-//    //没有按下
-//    if( GET_Encoder_KEY_STATE == Bit_SET )
-//    {
-//        delay_ms(100);//消抖
-//        return 0;
-//    }
-//    else//按下
-//    {
-//        delay_ms(100);//消抖
+    //没有按下
+//	if( GET_Encoder_KEY_STATE == Bit_SET )
+//	{
+//			delay_ms(100);//消抖
+//			return 0;
+//	}
+//	else//按下
+//	{
+//			delay_ms(100);//消抖
 ////        printf("down\r\n");
-//        return 1;
-//    }
+//			return 1;
+//	}
 }
 
 /******************************************************************

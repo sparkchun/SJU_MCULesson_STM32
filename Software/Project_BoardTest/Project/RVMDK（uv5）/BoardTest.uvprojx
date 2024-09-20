@@ -565,11 +565,6 @@
               <FilePath>..\..\User\Led\bsp_led.c</FilePath>
             </File>
             <File>
-              <FileName>BSP__GPIO_WS2812B.C</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\User\BSP__GPIO_WS2812B.C</FilePath>
-            </File>
-            <File>
               <FileName>bsp_usart.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\User\bsp_usart.c</FilePath>
@@ -590,11 +585,6 @@
               <FilePath>..\..\User\bsp_DHT11.C</FilePath>
             </File>
             <File>
-              <FileName>bsp_key.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>D:\下载\项目1 基础版-闪烁LED灯\项目1 基础版-闪烁LED灯\User\bsp_key.c</FilePath>
-            </File>
-            <File>
               <FileName>bsp_buzzer.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\User\bsp_buzzer.c</FilePath>
@@ -608,6 +598,16 @@
               <FileName>bsp_EC11.C</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\User\bsp_EC11.C</FilePath>
+            </File>
+            <File>
+              <FileName>BSP_GPIO_WS2812B.C</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\BSP_GPIO_WS2812B.C</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\bsp_key.c</FilePath>
             </File>
           </Files>
         </Group>

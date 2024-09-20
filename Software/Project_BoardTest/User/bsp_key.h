@@ -1,5 +1,5 @@
-#ifndef __KEY_H
-#define	__KEY_H
+#ifndef _BSP_KEY_H
+#define	_BSP_KEY_H
 
 
 #include "stm32f10x.h"
@@ -18,6 +18,10 @@
 #define KEY_Encoder_GPIO_CLK 	   RCC_APB2Periph_GPIOB		/* GPIOÊ±ÖÓ */
 #define KEY_Encoder_GPIO_PIN		  GPIO_Pin_12			        /* GPIOÒý½Å */
 
+#define Read_Key1 GPIO_ReadInputDataBit(KEY1_GPIO_PORT, KEY1_GPIO_PIN)
+#define Read_Key2 GPIO_ReadInputDataBit(KEY2_GPIO_PORT, KEY2_GPIO_PIN)
+#define Read_KeyEncoder GPIO_ReadInputDataBit(KEY1_GPIO_PORT, KEY1_GPIO_PIN)
+
 void KEY_GPIO_Config(void);
 
-#endif /* __KEY_H */
+#endif /* _BSP_KEY_H */

@@ -43,6 +43,8 @@ void Buzzer_GPIO_Config(void)
 		/*调用库函数，初始化GPIO*/
 		GPIO_Init(Buzzer_GPIO_PORT, &GPIO_InitStructure);	 
 	
+	  //Init State
+		Buzzer_OFF;
 }
 
  

@@ -29,12 +29,12 @@ void EC11_GPIO_Config(void);
 #define BSP_TIMER3_IRQ                TIM3_IRQn               // 定时器中断
 #define BSP_TIMER3_IRQHANDLER         TIM3_IRQHandler         // 定时器中断服务函数
 
-void Encoder_GPIO_Init(void);//旋转编码器初始化
+void Encoder_GPIO_Config(void);//旋转编码器初始化
 unsigned char Encoder_Sw_Down(void);//编码器是否按下
 int Encoder_Rotation_left(void);//左转服务函数
 int Encoder_Rotation_right(void);//右转服务函数
 
-char Encoder_Scanf(void);
+int Encoder_Scanf(void);
 
 
 #endif /* __EC11_H */
