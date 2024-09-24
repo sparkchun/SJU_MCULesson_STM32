@@ -11,7 +11,7 @@ STM32F103C8T6单片机课程配套学习资料
    *逻辑分析仪：nanoDLA 
 #### 2. 软件平台  
    IDE平台： Keil V5.32  
-   STM32CubeMx
+ 　　　　　STM32CubeMx　V6.12　　
 #### 安装教程
 ![输入图片说明](https://foruda.gitee.com/images/1726110651489212334/8133ecc8_7406524.png "stm32c8t6_pinmap.png")
 1.  xxxx
