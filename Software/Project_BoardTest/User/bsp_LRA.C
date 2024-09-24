@@ -62,7 +62,7 @@ void Delay_lra(__IO uint32_t nCount)	 //简单的延时函数
 void LRA_Work(void)
 {
 	  LRA_ON;
-		Delay_lra(0x02FFFF);//30ms
+		Delay_lra(0x06FFFF);//30ms
 		LRA_OFF;
   // 	Delay_lra(0x02FFFF);
 }

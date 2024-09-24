@@ -20,7 +20,7 @@
 
 #define Read_Key1 GPIO_ReadInputDataBit(KEY1_GPIO_PORT, KEY1_GPIO_PIN)
 #define Read_Key2 GPIO_ReadInputDataBit(KEY2_GPIO_PORT, KEY2_GPIO_PIN)
-#define Read_KeyEncoder GPIO_ReadInputDataBit(KEY1_GPIO_PORT, KEY1_GPIO_PIN)
+#define Read_KeyEncoder GPIO_ReadInputDataBit(KEY1_GPIO_PORT, KEY_Encoder_GPIO_PIN)
 
 void KEY_GPIO_Config(void);
 

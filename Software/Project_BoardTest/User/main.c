@@ -177,17 +177,14 @@ void Test_1_Wire(void)
 		DHT11_Data dht11_data ;
 		float TH_ds18b20;	
     Delay(0x5FFFFF); Delay(0x5FFFFF); Delay(0x5FFFFF); // 读取DHT11间隔需2ms以上
-    
-    dht11_data = DHT11_Read(); // 读取DHT11温湿度数据
-    printf("DTH11: %f %f DATA=%d %d %d %d sum=%d check=%d\n", 
-           dht11_data.humidity, dht11_data.temperature,
-           dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],
-           dht11_data.sum, dht11_data.check);
-    
-    Delay(0x3FFFFF);
+         
     
     TH_ds18b20 = DS18B20_ReadTemperature(); // 读取DS18B20温度数据
     printf("DS18B20  temperature= %f \n", TH_ds18b20);
+    dht11_data = DHT11_Read(); // 读取DHT11温湿度数据
+    printf("DTH11: %.1f% %.1f DATA=%d %d %d %d sum=%d check=%d\n", dht11_data.humidity, dht11_data.temperature,dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],	 dht11_data.sum, dht11_data.check);
+    
+
 }
 
 /*硬件初始化 */
@@ -200,16 +197,14 @@ void HardWare_Init(void)
 
 		Buzzer_GPIO_Config();//蜂鸣器端口初始化
 
-		LRA_GPIO_Config();//线性马达端口初始化
+ 		LRA_GPIO_Config();//线性马达端口初始化
 
-		Seg7_GPIO_Config(); //数码管驱动芯片74HC595控制端口初始化
-
-		USART_Config();//USART1端口初始化   
-	
-		KEY_GPIO_Config();	//按键端口初始化
-	
-		Encoder_GPIO_Config(); 		
-	
+ 		Seg7_GPIO_Config(); //数码管驱动芯片74HC595控制端口初始化
+//	
+ 		USART_Config();//USART1端口初始化   	
+//	
+   	Encoder_GPIO_Config(); 		
+//	
 		ws2811_init();	 //w2812彩灯端口初始化
 		ws2811_Reset(); //w2812彩灯端口初始化
 		ws2811_OFF_ONE();//w2812彩灯端口初始化	
@@ -223,18 +218,21 @@ int main(void)
 	HardWare_Init(); 		
 	Delay(0x5FFFFF);Delay(0x5FFFFF);   
 	Usart_SendString(USART1,"BOOT OK!\n");//启动，串口输出信息 
+	printf("this is printf\n");
 	Seg7Module_SendByte('H');
 	while (1)
-	{	
-		//        Test_LED();        // 测试LED灯 
-		//        Test_Buzzer();  	 // 蜂鸣器测试
-		//        Test_LRA();        // 测试线性马达
-		//        Test_7seg();       // 测试七段数码管
+	{	 
+        
+				Test_LED();        // 测试LED灯 
+				Test_Buzzer();  	 // 蜂鸣器测试
+				Test_LRA();        // 测试线性马达
+				Test_7seg();       // 测试七段数码管
+			  LRA_Work();
+			  Test_W2812B();     // 测试W2812B LED
+			  Test_1_Wire();     // 测试温度传感器
 		
-		//        Test_KEY();        // 测试按键
-    //		    Test_EC11();       // 测试旋转编码器
-		//        Test_W2812B();     // 测试W2812B LED
-		//        Test_1_Wire();     // 测试温度传感器
+					//Test_KEY();        // 测试按键
+					//Test_EC11();       // 测试旋转编码器
 	}
 }
 

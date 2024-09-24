@@ -6,7 +6,7 @@
   ******************************************************************************/ 
 #include "bsp_Seg7_HC595.h"
 
-#define Seg7_CA 1  //实际连接的数码管类型选择：0- 共阴   1-共阳
+#define Seg7_CA 0  //实际连接的数码管类型选择：0- 共阴   1-共阳
 /*
  74HC595 drive 7seg LED CA-ComAnode  共阴
  7SEG_LED		C	B	A	G	F	E	D	DP
