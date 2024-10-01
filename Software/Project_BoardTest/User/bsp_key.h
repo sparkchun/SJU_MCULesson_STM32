@@ -23,5 +23,5 @@
 #define Read_KeyEncoder GPIO_ReadInputDataBit(KEY1_GPIO_PORT, KEY_Encoder_GPIO_PIN)
 
 void KEY_GPIO_Config(void);
-
+uint8_t  KEY_Scan(void);
 #endif /* _BSP_KEY_H */

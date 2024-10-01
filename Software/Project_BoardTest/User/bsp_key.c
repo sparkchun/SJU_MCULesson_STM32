@@ -59,7 +59,31 @@ void KEY_GPIO_Config(void)
 }
 
  
-
+/**
+     功能：状态机法按键扫描，通过两个扫描周期确定按键是否按下
+           如果识别按键动作 （电平由1->0），则认为有按键按下
+     返回值：返回按键位置，0x01--key1 0x02--key2  0x03--key1和key2同时按下
+**/
+uint8_t  KEY_Scan(void)
+{
+		uint8_t key1_now,key2_now;
+		static uint8_t key1_old=0,key2_old=0;
+		uint8_t key_pressed=0;	
+		key1_now=Read_Key1;
+		if(key1_old==1 && key1_now==0) //按键识别  ，识别按键动作 （电平由1->0）
+		{
+			key_pressed=0x01;
+		}		
+		key1_old=key1_now;
+		
+		key2_now=Read_Key2;
+		if(key2_old==1 && key2_now==0)   
+		{
+			key_pressed=key_pressed | 0x02;
+		}		
+		key2_old=key2_now;
+		return key_pressed;
+}
 
 
 /*********************************************END OF FILE**********************/

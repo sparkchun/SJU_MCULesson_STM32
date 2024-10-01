@@ -77,7 +77,7 @@ void Test_7seg(void)
     char i;
     for(i = 0; i < 11; i++)
     {
-        Seg7Module_SendByte(i); Delay(0x1FFFFF);
+        SendChar_Seg7(i); Delay(0x1FFFFF);
     } 
 }
 
@@ -100,7 +100,7 @@ void Test_KEY(void)
             Delay(0x0AFFFF);
             LRA_OFF;Buzzer_OFF // 关闭震动和蜂鸣器
             if(++i > 9) i = 0; // 数字增加，超过9则归零
-            Seg7Module_SendByte(i); // 显示当前数字
+            SendChar_Seg7(i); // 显示当前数字
         }						
     }
     
@@ -115,7 +115,7 @@ void Test_KEY(void)
             Delay(0x0DFFFF);
             LRA_OFF; Buzzer_OFF; // 关闭震动和蜂鸣器
             if(--i < 0) i = 9; // 数字减少，小于0则设为9
-            Seg7Module_SendByte(i); // 显示当前数字					
+            SendChar_Seg7(i); // 显示当前数字					
         }						
     }
 
@@ -129,11 +129,44 @@ void Test_KEY(void)
             LRA_ON; Buzzer_ON; // 开启震动和蜂鸣器
             Delay(0x08FFFF);
             LRA_OFF; Buzzer_OFF;; // 关闭震动和蜂鸣器
-            i = 0; Seg7Module_SendByte(i); Delay(0x08FFFF); // 重置显示为0
+            i = 0; SendChar_Seg7(i); Delay(0x08FFFF); // 重置显示为0
         }						
     }
 }
-
+/**
+ * @brief 按键处理任务1
+ * @details KEY1按下，蜂鸣器响
+ */
+void KEY_TASK1(void)
+{
+	Buzzer_ON;Delay(0xfffff);Buzzer_OFF;
+}
+void KEY_TASK2(void)
+{
+	LED4_ON;Delay(0xfffff); LED4_OFF;
+}
+void KEY_TASK3(void)
+{
+	KEY_TASK1();
+	KEY_TASK2();
+}
+/**
+ * @brief 按键扫描与处理
+ * @details 扫描按键，并进行相应按键的任务处理
+ */
+void KEY_Process(void)
+{
+		switch(KEY_Scan())
+		{
+			case 1:KEY_TASK1();
+						break;
+			case 2:KEY_TASK2();	
+						break;
+			case 3:KEY_TASK3();
+						break;
+			default:break;
+		}
+}
 /**
  * @brief EC11旋转编码开关测试函数
  * @details 识别旋钮动作并对编码器脉冲数进行统计
@@ -182,9 +215,9 @@ void Test_1_Wire(void)
     TH_ds18b20 = DS18B20_ReadTemperature(); // 读取DS18B20温度数据
     printf("DS18B20  temperature= %f \n", TH_ds18b20);
     dht11_data = DHT11_Read(); // 读取DHT11温湿度数据
-    printf("DTH11: %.1f% %.1f DATA=%d %d %d %d sum=%d check=%d\n", dht11_data.humidity, dht11_data.temperature,dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],	 dht11_data.sum, dht11_data.check);
+    printf("DTH11: %.1f%% %.1f du DATA=%d %d %d %d sum=%d check=%d\n", dht11_data.humidity, dht11_data.temperature,dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],	 dht11_data.sum, dht11_data.check);
     
-
+ 
 }
 
 /*硬件初始化 */
@@ -201,7 +234,7 @@ void HardWare_Init(void)
 
  		Seg7_GPIO_Config(); //数码管驱动芯片74HC595控制端口初始化
 //	
- 		USART_Config();//USART1端口初始化   	
+  	USART_Config();//USART1端口初始化   	
 //	
    	Encoder_GPIO_Config(); 		
 //	
@@ -219,20 +252,23 @@ int main(void)
 	Delay(0x5FFFFF);Delay(0x5FFFFF);   
 	Usart_SendString(USART1,"BOOT OK!\n");//启动，串口输出信息 
 	printf("this is printf\n");
-	Seg7Module_SendByte('H');
+  SendChar_Seg7('H');
+	SendString_Seg7("0 1 2 3 4 5 6 7 8 9 0 A B C D E F H L N U 0 - . ",40);
+	SendString_Seg7("0 1 2 3 4 5 6 7 8 9 0 a b c d e f h l n u o - . ",40);
 	while (1)
 	{	 
         
-				Test_LED();        // 测试LED灯 
-				Test_Buzzer();  	 // 蜂鸣器测试
-				Test_LRA();        // 测试线性马达
-				Test_7seg();       // 测试七段数码管
-			  LRA_Work();
-			  Test_W2812B();     // 测试W2812B LED
-			  Test_1_Wire();     // 测试温度传感器
-		
-					//Test_KEY();        // 测试按键
-					//Test_EC11();       // 测试旋转编码器
+			Test_LED();        // 测试LED灯 
+			Test_Buzzer();  	 // 蜂鸣器测试
+			Test_LRA();        // 测试线性马达
+			Test_7seg();       // 测试七段数码管
+			LRA_Work();
+			Test_W2812B();     // 测试W2812B LED
+			Test_1_Wire();     // 测试温度传感器
+	
+			//Test_KEY();        // 测试按键，不与其他测试项目同时运行
+			//KEY_Process();  	//按键测试，不与其他测试项目同时运行
+			//Test_EC11();       // 测试旋转编码器，不与其他测试项目同时运行
 	}
 }
 
