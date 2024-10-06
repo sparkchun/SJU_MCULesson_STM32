@@ -13,6 +13,7 @@
 #define DS18B20_GPIO_CLK 	    RCC_APB2Periph_GPIOA		/* GPIOÊ±ÖÓ */
 #define DS18B20_GPIO_PIN		  GPIO_Pin_11			        /* GPIOÒý½Å */
 
+#define Get_DQ GPIO_ReadInputDataBit(DS18B20_GPIO_PORT, DS18B20_GPIO_PIN)
 
  
 typedef struct {
@@ -32,5 +33,7 @@ void DS18B20_Write_Byte(uint8_t wByte);
 static uint8_t DS18B20_Read_Bit(void);
 static uint8_t DS18B20_Read_Byte(void);
 float DS18B20_ReadTemperature(void);
+uint8_t DS18B20_Check_Response(void);
+
 
 #endif /* __BSP_DHT_H */

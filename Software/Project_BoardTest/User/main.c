@@ -18,6 +18,10 @@ void Delay(__IO uint32_t nCount)	 //简单的延时函数
 	for(; nCount != 0; nCount--);
 }
 
+void Delayms(unsigned int delay_num)
+{
+  while(delay_num--);   
+}
 
 /**
  * @brief LED灯测试函数
@@ -85,7 +89,7 @@ void Test_7seg(void)
  * @brief 按键测试函数
  * @details 识别按键并提供震动和蜂鸣器反馈，同时控制七段数码管显示
  */
-void Test_KEY(void)
+void Test_KEY_Simple(void)
 {
     static signed char i = 0; // 用于记录当前显示的数字
 
@@ -95,7 +99,7 @@ void Test_KEY(void)
         Delay(0x05FFFF); // 消抖
         if(Read_Key1 == 0)
         {
-            // 按键确认按下，执行相应操作
+            //按键确认按下，执行相应操作
             LRA_ON; Buzzer_ON; // 开启震动和蜂鸣器
             Delay(0x0AFFFF);
             LRA_OFF;Buzzer_OFF // 关闭震动和蜂鸣器
@@ -150,11 +154,15 @@ void KEY_TASK3(void)
 	KEY_TASK1();
 	KEY_TASK2();
 }
+void KEY_TASK4(void)
+{
+	LRA_Work();
+}
 /**
  * @brief 按键扫描与处理
- * @details 扫描按键，并进行相应按键的任务处理
+ * @details 扫描按键，返回按键识别结果，然后通过switch处理具体按键任务
  */
-void KEY_Process(void)
+void Test_KEY_Process(void)
 {
 		switch(KEY_Scan())
 		{
@@ -163,6 +171,8 @@ void KEY_Process(void)
 			case 2:KEY_TASK2();	
 						break;
 			case 3:KEY_TASK3();
+						break;
+			case 4:KEY_TASK4();
 						break;
 			default:break;
 		}
@@ -182,8 +192,9 @@ void Test_EC11(void)
     if(Encoder_read != 0)
     {   
         printf("Encoder dir= %d;Count=%d \n", Encoder_read, Encoder_count);
+				SendChar_Seg7(Encoder_count);
     }
-    Delay(0x1FFF);
+    Delayms(600);
 }
 
 
@@ -209,14 +220,11 @@ void Test_1_Wire(void)
 {		
 		DHT11_Data dht11_data ;
 		float TH_ds18b20;	
-    Delay(0x5FFFFF); Delay(0x5FFFFF); Delay(0x5FFFFF); // 读取DHT11间隔需2ms以上
-         
-    
-    TH_ds18b20 = DS18B20_ReadTemperature(); // 读取DS18B20温度数据
-    printf("DS18B20  temperature= %f \n", TH_ds18b20);
+    Delay(0x5FFFFF); Delay(0x5FFFFF); Delay(0x5FFFFF); // 读取DHT11间隔需2ms以上	
     dht11_data = DHT11_Read(); // 读取DHT11温湿度数据
-    printf("DTH11: %.1f%% %.1f du DATA=%d %d %d %d sum=%d check=%d\n", dht11_data.humidity, dht11_data.temperature,dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],	 dht11_data.sum, dht11_data.check);
-    
+    printf("DTH11: H=%.1f%% T=%.1f , DATA=%d %d %d %d sum=%d check=%d\n", dht11_data.humidity, dht11_data.temperature,dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],	 dht11_data.sum, dht11_data.check);
+    TH_ds18b20 = DS18B20_ReadTemperature(); // 读取DS18B20温度数据
+    printf("DS18B20  T= %.1f \n", TH_ds18b20);
  
 }
 
@@ -251,21 +259,22 @@ int main(void)
 	HardWare_Init(); 		
 	Delay(0x5FFFFF);Delay(0x5FFFFF);   
 	Usart_SendString(USART1,"BOOT OK!\n");//启动，串口输出信息 
-	printf("this is printf\n");
-  SendChar_Seg7('H');
-	SendString_Seg7("0 1 2 3 4 5 6 7 8 9 0 A B C D E F H L N U 0 - . ",40);
-	SendString_Seg7("0 1 2 3 4 5 6 7 8 9 0 a b c d e f h l n u o - . ",40);
-	while (1)
-	{	 
-        
-			Test_LED();        // 测试LED灯 
-			Test_Buzzer();  	 // 蜂鸣器测试
-			Test_LRA();        // 测试线性马达
-			Test_7seg();       // 测试七段数码管
-			LRA_Work();
-			Test_W2812B();     // 测试W2812B LED
-			Test_1_Wire();     // 测试温度传感器
+	printf("Print from 'printf '.\n"); 
+	SendString_Seg7("01234567890ABCDEFHLNU0-",20);
+	//SendString_Seg7("0 1 2 3 4 5 6 7 8 9 0 a b c d e f h l n u o - . ",20);
 	
+	while (1)
+	{	       
+//			Test_LED();        // 测试LED灯 
+//			Test_Buzzer();  	 // 蜂鸣器测试
+//			Test_LRA();        // 测试线性马达
+//			Test_7seg();       // 测试七段数码管
+//			LRA_Work();        //线性马达工作测试
+//			Test_W2812B();     // 测试W2812B LED
+//			RGB_Breath();      //W2812B LED呼吸灯效果测试
+ 			  //Test_1_Wire();     // 测试温度传感器,由UART口输出温湿度信息
+			//输入读取测试
+		  // Test_KEY_Process();// 测试按键，不与其他测试项目同时运行
 			//Test_KEY();        // 测试按键，不与其他测试项目同时运行
 			//KEY_Process();  	//按键测试，不与其他测试项目同时运行
 			//Test_EC11();       // 测试旋转编码器，不与其他测试项目同时运行

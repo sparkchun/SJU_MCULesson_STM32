@@ -9,12 +9,12 @@
 
 void EC11_GPIO_Config(void);
 
-#define Encoder_GPIO_CLK            RCC_APB2Periph_GPIOB
-#define Encoder_GPIO_PORT           GPIOB
+#define Encoder_GPIO_CLK        RCC_APB2Periph_GPIOB
+#define Encoder_GPIO_PORT       GPIOB
 
-#define Encoder_A_GPIO_PIN     GPIO_Pin_4   //选择编码开关A相
-#define Encoder_B_GPIO_PIN     GPIO_Pin_5   //选择编码开关B相
-#define Encoder_KEY_GPIO_PIN       GPIO_Pin_12 //选择编码开关-按键
+#define Encoder_A_GPIO_PIN      GPIO_Pin_4   //选择编码开关A相
+#define Encoder_B_GPIO_PIN      GPIO_Pin_5   //选择编码开关B相
+#define Encoder_KEY_GPIO_PIN    GPIO_Pin_12 //选择编码开关-按键
 
 //获取CLK引脚的状态
 #define GET_Encoder_A_STATE    GPIO_ReadInputDataBit(Encoder_GPIO_PORT, Encoder_A_GPIO_PIN)
@@ -30,7 +30,7 @@ void EC11_GPIO_Config(void);
 #define BSP_TIMER3_IRQHANDLER         TIM3_IRQHandler         // 定时器中断服务函数
 
 void Encoder_GPIO_Config(void);//旋转编码器初始化
-unsigned char Encoder_Sw_Down(void);//编码器是否按下
+unsigned char Encoder_KEY_Scanf(void);//编码器是否按下
 int Encoder_Rotation_left(void);//左转服务函数
 int Encoder_Rotation_right(void);//右转服务函数
 

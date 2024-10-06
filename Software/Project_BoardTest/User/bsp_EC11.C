@@ -4,7 +4,7 @@
   * @author  cc
   * @version V1.0
   * @date    2024-09-01
-  * @brief   LRA线性马达应用函数接口
+  * @brief  EC11旋转编码开关     应用函数接口
   ******************************************************************************
   * @attention
   *
@@ -47,6 +47,15 @@ void Encoder_GPIO_Config(void)
 
 }
 
+/**
+  * @brief  延时函数
+  * @param  delay_num :延时数 （72M系统时钟，示波器测量延时时间 =420ns+ (delay_num-1) * 130ns ）
+  * @retval None
+  */
+void EC11_delay(unsigned int delay_num)
+{
+  while(delay_num--);   
+}
 
 /******************************************************************
  * 函 数 名 称：Encoder_Scanf
@@ -56,7 +65,7 @@ void Encoder_GPIO_Config(void)
  * 作       者：LC
  * 备       注：哪一边正转哪一边反转不需要太在意，你说的算
 ******************************************************************/
-int Encoder_Scanf(void)
+int Encoder_Scanf_debug(void)
 {
     static  unsigned char   EC11_A_Last = 1;    //EC11的A引脚上一次的状态 （A相）
     static  unsigned char   EC11_B_Last = 1;     //EC11的B引脚上一次的状态（B相）
@@ -67,15 +76,15 @@ int Encoder_Scanf(void)
     if(EC11_A_StateNow !=EC11_A_Last)
     {           //若A 0->1 时，B 1->0 正转；若A 1->0 时，B 0->1 正转；
                 //若A 0->1 时，B 0->1 反转；若A 1->0 时，B 1->0 反转
-        if(EC11_A_Last == 0)     //EC11_A和上一次状态相比，为上升沿
+        if(EC11_A_Last == 1)     //EC11_A和上一次状态相比，为上升沿
         {
             //EC11_B和上一次状态相比，为下降沿
-            if(EC11_B_StateNow == 1)
+            if(EC11_B_StateNow == 0)
                 ScanResult = 1;  //正转
              //EC11_B和上一次状态相比，为上升沿
-            if(EC11_B_StateNow == 0)
-                ScanResult = -1; //反转   
-						EC11_A_Last=1;
+          else  if(EC11_B_StateNow == 0)
+//                ScanResult = -1; //反转   
+						EC11_A_Last=0;
         }
         else EC11_A_Last = 0;   //更新编码器上一个状态暂存变量        
 //				if(EC11_A_Last == 1)     //EC11_A和上一次状态相比，下降沿
@@ -95,6 +104,44 @@ int Encoder_Scanf(void)
     return 0;
 }
 
+int Encoder_Scanf(void)
+{
+    static  unsigned char   EC11_A_Last = 1;    //EC11的A引脚上一次的状态 （A相）
+    static  unsigned char   EC11_B_Last = 1;     //EC11的B引脚上一次的状态（B相）
+    signed char ScanResult = 0;
+	  uint8_t EC11_A_StateNow,EC11_B_StateNow;
+//   
+	  EC11_A_StateNow=GET_Encoder_A_STATE;EC11_B_StateNow=GET_Encoder_B_STATE;
+	 //以A相为基准，如果A相电平发生跳变，B相电平不变，在A当前为0时，B前后为1--正转，否则-反转，则
+	  if((EC11_A_Last!=EC11_A_StateNow) && EC11_B_StateNow==EC11_B_Last)
+		{
+			if(EC11_A_StateNow==0)
+			{	if(EC11_B_StateNow==1)ScanResult = 1;
+				else ScanResult = -1;
+			}
+			else ScanResult=0;
+		}		
+		else ScanResult=0;
+		
+//		 //如果以B相为基准，如果B相电平发生跳变，A相电平不变，在B当前为0时，A前后为1--正转，否则-反转，则	
+//	  if((EC11_B_Last!=EC11_B_StateNow) && EC11_A_StateNow==EC11_A_Last)
+//		{
+//			if(EC11_B_StateNow==0)
+//			{	if(EC11_A_StateNow==0)ScanResult = 1;
+//				else ScanResult = -1;
+//			}
+//			else ScanResult=0;
+//		}		
+//		else ScanResult=0;
+		
+		
+    EC11_A_Last=EC11_A_StateNow;
+		EC11_B_Last=EC11_B_StateNow;
+		
+    return ScanResult;               //返回值的取值：   0：无动作； 1：正转；  2：反转；
+   
+	
+}
 /******************************************************************
  * 函 数 名 Encoder_KEY_Scanf
  * 函 数 说 明：判断编码器是否被按下
