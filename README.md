@@ -12,7 +12,10 @@ STM32F103C8T6单片机课程配套学习资料
 #### 2. 软件平台  
    IDE平台： Keil V5.32  
  　　　　　STM32CubeMx　V6.12　　
-#### 安装教程
+#### 3. 硬件平台概况
+1. 学习板概况
+![输入图片说明](https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E7%BB%93%E6%9E%84.png "stm32c8t6_pinmap.png")
+2. 引脚分配图
 ![输入图片说明](https://foruda.gitee.com/images/1726110651489212334/8133ecc8_7406524.png "stm32c8t6_pinmap.png")
 1.  xxxx
 2.  xxxx
