@@ -15,7 +15,7 @@ STM32F103C8T6单片机课程配套学习资料
 ## 二、 学习板概况
 1. 学习板整体硬件结构框架图
 
-    <img src=" https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E6%95%B4%E4%BD%93%E7%A1%AC%E4%BB%B6%E7%BB%93%E6%9E%84%E6%A1%86%E6%9E%B6.png" width="900" height="500" alt="stm32c8t6_EBK_HW_Framwork.png" align=center />  
+    <img src=" https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E6%95%B4%E4%BD%93%E7%A1%AC%E4%BB%B6%E7%BB%93%E6%9E%84%E6%A1%86%E6%9E%B6.png" width="740" height="400" alt="stm32c8t6_EBK_HW_Framwork.png" align=center />  
 
 2. 学习板硬件资源布局图
 
