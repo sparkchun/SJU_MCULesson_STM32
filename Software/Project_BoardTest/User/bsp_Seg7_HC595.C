@@ -111,8 +111,7 @@ uint8_t GetChar_Index(uint8_t sdat)
 */
 void SendCode_595(uint8_t sdat)
 { 
-	unsigned char i,Mask;
-	Mask=0x80;
+	unsigned char i,Mask=0x80;	
 	for(i=0;i<8;i++)
 	{
 		HC595_SHCLK_L;
@@ -149,7 +148,7 @@ uint8_t SendChar_Seg7(uint8_t sdat)
 }
 
 
-/*****************  ·¢ËÍ×Ö·û´® **********************/
+/*****************  ÏòÊıÂë¹Ü·¢ËÍ×Ö·û´® **********************/
 void SendString_Seg7(char *str,uint16_t interval)
 {
 	unsigned int k=0;
