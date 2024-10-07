@@ -4,30 +4,29 @@
 STM32F103C8T6单片机课程配套学习资料
 
 ## 一、软硬件开发平台
-#### 1. 硬件平台
-   核心板：LCKFB-DKX-STM32F103C8T6   [核心板及学习文档中心](https://wiki.lckfb.com/zh-hans/dkx-stm32f103c8t6/)  
-   扩展板：EKB_SJU_STM32  
-   下载器：DAP-LINK   
-   *逻辑分析仪：nanoDLA 
-#### 2. 软件平台  
-   IDE平台： Keil V5.32  
- 　　　　　STM32CubeMx　V6.12　　
+### 1. 硬件平台
+   - 核心板：LCKFB-DKX-STM32F103C8T6   [核心板及学习文档中心](https://wiki.lckfb.com/zh-hans/dkx-stm32f103c8t6/)  
+   - 扩展板：EKB_SJU_STM32  
+   - 下载器：DAP-LINK   
+   - *逻辑分析仪：nanoDLA 
+### 2. 软件平台  
+   - IDE平台  
+          1）Keil V5.32  
+          2）STM32CubeMx　V6.12　　
+   - 工具软件  
 ## 二、 学习板概况
-1. 学习板整体硬件结构框架图
+### 1. 学习板整体硬件结构框架图
+<img src=" https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E6%95%B4%E4%BD%93%E7%A1%AC%E4%BB%B6%E7%BB%93%E6%9E%84%E6%A1%86%E6%9E%B6.png" width="740" height="400" alt="stm32c8t6_EBK_HW_Framwork.png" align=center />  
 
-    <img src=" https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E6%95%B4%E4%BD%93%E7%A1%AC%E4%BB%B6%E7%BB%93%E6%9E%84%E6%A1%86%E6%9E%B6.png" width="740" height="400" alt="stm32c8t6_EBK_HW_Framwork.png" align=center />  
-
-2. 学习板硬件资源布局图
-
-      <img src=" https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E7%A1%AC%E4%BB%B6%E5%B8%83%E5%B1%80%E5%9B%BE.png" width="700" height="600" alt="stm32c8t6_EBK_HW_Framwork.png" align=center /> 
+### 2. 学习板硬件资源布局图  
+<img src=" https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E7%A1%AC%E4%BB%B6%E5%B8%83%E5%B1%80%E5%9B%BE.png" width="700" height="600" alt="stm32c8t6_EBK_HW_Framwork.png" align=center /> 
 
 
-3. 引脚分配图
+### 3. 引脚分配图   
+<img src=" https://foruda.gitee.com/images/1726110651489212334/8133ecc8_7406524.png" width="600" height="500" alt="stm32c8t6_EBK_HW_Layout.png" align=center />  
 
-      <img src=" https://foruda.gitee.com/images/1726110651489212334/8133ecc8_7406524.png" width="600" height="500" alt="stm32c8t6_EBK_HW_Layout.png" align=center />  
 
-
-4. IO分配表
+### 4. IO分配表
 
 | **序号** | **IO类型** | **外设及端口名称**       | **IO口** | **复用**   | **备注**                                                                                                                          |
 |--------|----------|-------------------|---------|----------|---------------------------------------------------------------------------------------------------------------------------------|
