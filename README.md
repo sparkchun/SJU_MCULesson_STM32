@@ -17,7 +17,7 @@ STM32F103C8T6单片机课程配套学习资料
 ![输入图片说明](https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E6%95%B4%E4%BD%93%E7%A1%AC%E4%BB%B6%E7%BB%93%E6%9E%84%E6%A1%86%E6%9E%B6.png "stm32c8t6_EBK_HW_Layout.png")
 2. 学习板硬件资源布局图
 
-![输入图片说明](https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E7%A1%AC%E4%BB%B6%E5%B8%83%E5%B1%80%E5%9B%BE.png"stm32c8t6_EBK_HW_Framwork.png")
+![输入图片说明](https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/STM32%E5%AD%A6%E4%B9%A0%E6%9D%BF%E7%A1%AC%E4%BB%B6%E5%B8%83%E5%B1%80%E5%9B%BE.png "stm32c8t6_EBK_HW_Framwork.png")
 3. 引脚分配图
 
 ![输入图片说明](https://foruda.gitee.com/images/1726110651489212334/8133ecc8_7406524.png "stm32c8t6_pinmap.png")
