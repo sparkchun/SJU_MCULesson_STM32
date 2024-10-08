@@ -12,7 +12,8 @@ STM32F103C8T6单片机课程配套学习资料
 ### 2. 软件平台  
    - IDE平台  
           1）Keil V5.32  
-          2）STM32CubeMx　V6.12　　
+          2）STM32CubeMx　V6.12
+   - 固件库版本： V3.5.0　　
    - 工具软件  
 ## 二、 学习板概况
 ### 1. 学习板整体硬件结构框架图
@@ -26,7 +27,8 @@ STM32F103C8T6单片机课程配套学习资料
 <img src=" https://foruda.gitee.com/images/1726110651489212334/8133ecc8_7406524.png" width="600" height="500" alt="stm32c8t6_EBK_HW_Layout.png" align=center />  
 
 
-### 4. IO分配表
+### 4. IO分配表  
+[点击查看IO--外设分配图](https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/%E5%8D%95%E7%89%87%E6%9C%BAIO-%E5%A4%96%E8%AE%BE%E5%88%86%E9%85%8D%E8%A1%A8.png)
 
 | **序号** | **IO类型** | **外设及端口名称**       | **IO口** | **复用**   | **备注**                                                                                                                          |
 |--------|----------|-------------------|---------|----------|---------------------------------------------------------------------------------------------------------------------------------|
@@ -39,11 +41,11 @@ STM32F103C8T6单片机课程配套学习资料
 | 7      | Output   | 数码管驱动74HC595-DAT  | PB15    | N/A      | 数码管由74HC595驱动。DAT-串行数据输入端口。SHCP-内部移位脉冲,Shift_CLK,STCP-锁存并行输出脉冲,Storage_CLK。<br>注：各个学习板数码管共阴或共阳并不完全一直，需要查看学习板背面共阴/共阳的跳线          |
 | 8      | Output   | 数码管驱动74HC595-SHCP | PB13    | N/A      |                                                                                                                                 |
 | 9      | Output   | 数码管驱动74HC595-STCP | PB14    | N/A      |                                                                                                                                 |
-| 10     | Output   | W2812B RGB彩灯      | PA7     | spi1     | 含W2812B芯片RGB彩灯，单向单线协议控制，设置外部扩展接口。SPI1_DAT复用端口，可用SPI+DMA方式模式实现高级控制。参考https://blog.csdn.net/qq_44810226/article/details/120154984 |
+| 10     | Output   | W2812B RGB彩灯      | PA7     | spi1     | 含W2812B芯片RGB彩灯，单向单线协议控制，设置外部扩展接口。SPI1_DAT复用端口，可用SPI+DMA方式模式实现高级控制。<br>参考: https://blog.csdn.net/qq_44810226/article/details/120154984 |
 | 11     | Output   | PWM-舵机接口          | PB0     | TIM3_CH3 | PWM输出，控制方式1）普通PO控制；2）定时器PWM输出控制                                                                                                 |
 | 12     | Input    | KEY1              | PB1     | N/A      | 外部上拉，常规高电平                                                                                                                      |
 | 13     | Input    | KEY2              | PA4     | N/A      | 需设置为内部上拉输入                                                                                                                      |
-| 14     | Input    | EC11编码开关-A相       | PB4     | TIM3-CH1 | 编码开关正交端口，AB相上拉至5V，EC11转一圈每相输出20个脉冲。<br>识别：1）GPIO状态法读取识别旋转方向。<br>2）TIM3-CH1/CH2，采用定时器3高级功能实现                                     |
+| 14     | Input    | EC11编码开关-A相       | PB4     | TIM3-CH1 | 编码开关正交端口，AB相上拉至5V，EC11转一圈每相输出20个脉冲。<br>识别实现方式：<br>1）GPIO状态法读取识别旋转方向。<br>2）TIM3-CH1/CH2，采用定时器3高级功能实现                                     |
 | 15     | Input    | EC11编码开关-B相       | PB5     | TIM3-CH2 |                                                                                                                                 |
 | 16     | Input    | EC11编码开关-SW       | PB12    | N/A      | 需配置为内部上拉输入                                                                                                                      |
 | 17     | I/O      | 温湿度传感器-DHT11      | PA11    | N/A      | DHT11H和DS18B20共用一个端口（同时工作互不干扰），1-Wire通讯协议                                                                                       |
