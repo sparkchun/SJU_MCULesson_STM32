@@ -1,0 +1,118 @@
+
+/**
+  ******************************************************************************
+  * @file    main.c
+  * @author  SparkStudio
+  * @version V1.0
+  * @date    2024-09-xx
+  * @brief    
+  ******************************************************************************
+  * @attention
+  *
+  * 实验平台:SJU_EKB STM32 学习板 
+  * 论坛    :
+  * 淘宝    : 
+  *
+  ******************************************************************************
+  */	
+#include "stm32f10x.h" 
+
+#include "bsp_led.h"
+#include "bsp_buzzer.h"
+
+/**
+  * @brief  最大秒级延时函数
+  * @param  nCount :延时数  
+  * @retval None
+**/
+void Delay(__IO uint32_t nCount)	 //简单的延时函数
+{
+	for(; nCount != 0; nCount--);
+}
+
+
+/**
+  * @brief  us级延时函数
+  * @param  delay_num :延时数 （72M系统时钟，逻辑分析仪测量延时时间大约 =420ns+ (delay_num-1) * 130ns ）
+  * @retval None
+**/
+
+void delayus(uint16_t delay_num)
+{
+	while(delay_num--);
+}
+
+void LED_Flash_Task1(void)
+{
+		LED4_OFF;
+		LED5_ON;
+		LED6_OFF;
+		LED7_ON;
+}
+void LED_Flash_Task2(void)
+{
+		LED4_ON;
+		LED5_OFF;
+		LED6_ON;
+		LED7_OFF;
+}
+/**
+  * @brief  LED闪烁任务函数：LED4\LED6同步，LED5\LED7同步，
+  * @param  None
+  * @retval None
+**/
+void LED_Flash(void)
+{
+	LED_Flash_Task1();
+	Delay(0xfffff);
+	LED_Flash_Task2();
+	Delay(0xfffff);
+}
+/**
+  * @brief  蜂鸣器任务函数：响一声
+  * @param  None
+  * @retval None
+**/
+void Buzzer_beep(void)
+{
+	BUZZER_ON;
+	Delay(0xfffff);Delay(0xfffff);
+	BUZZER_OFF;
+	Delay(0xfffff);
+}
+/**
+  * @brief  while(1)中循环任务函数
+  * @param  None
+  * @retval int
+**/
+void Loop_Task(void)
+{
+		LED_Flash();//LED灯任务
+		Buzzer_beep();//蜂鸣器任务
+}
+
+
+/**
+  * @brief  硬件初始化函数
+  * @param  None
+  * @retval int
+**/
+void HW_Init(void)
+{
+		LED_GPIO_Config();   //LED灯初始化
+		BUZZER_GPIO_Config();//蜂鸣器初始化
+}
+/**
+  * @brief  main函数
+  * @param  None
+  * @retval int
+**/
+int main(void)
+{
+	HW_Init();//硬件初始化
+	while(1)
+	{	
+		Loop_Task();//循环任务、
+	}
+}
+
