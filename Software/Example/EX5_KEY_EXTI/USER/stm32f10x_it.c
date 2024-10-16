@@ -1,6 +1,7 @@
 
 #include "stm32f10x_gpio.h"
- 
+#include "bsp_buzzer.h" 
+#include "bsp_key.h"
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
@@ -205,7 +206,7 @@ void RCC_IRQHandler(void)
 *******************************************************************************/
 void EXTI0_IRQHandler(void)
 {
- 
+   
 }
 
 /*******************************************************************************
@@ -218,7 +219,13 @@ void EXTI0_IRQHandler(void)
  
 void EXTI1_IRQHandler(void)
 {
- 
+  if(EXTI_GetITStatus(KEY1_INT_EXTI_LINE)!=RESET)
+		{
+			//查询KEY所在的中断输入线，是否有中断产生，如果有就处理
+			BUZZER_ON;
+		}
+		EXTI_ClearITPendingBit(KEY1_INT_EXTI_LINE);
+		
 }
 
 /*******************************************************************************
@@ -253,7 +260,12 @@ void EXTI3_IRQHandler(void)
  
 void EXTI4_IRQHandler(void)
 {
- 
+      if(EXTI_GetITStatus(KEY2_INT_EXTI_LINE)!=RESET)
+		{
+			//查询KEY所在的中断输入线，是否有中断产生，如果有就处理
+			BUZZER_OFF;
+		}
+		EXTI_ClearITPendingBit(KEY2_INT_EXTI_LINE);
 }
 
 /*******************************************************************************

@@ -6,10 +6,7 @@
   * @param  无
   * @retval 无
   */
-
-
-
-
+	
 void KEY_GPIO_Config(void)
 {		
 
@@ -48,6 +45,72 @@ void KEY_GPIO_Config(void)
     
 		/*设定单片机上电初始化后蜂鸣器的初始工作状态--不响*/
   
+}
+static void NVIC_Configuration(void)
+{
+	NVIC_InitTypeDef  NVIC_InitStructure;
+	
+	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_1);
+	
+	NVIC_InitStructure.NVIC_IRQChannel=KEY1_INT_EXTI_IRQ;//配置KEY1的中断信息
+	
+	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority=1;
+	
+	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;
+	
+	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
+	
+	NVIC_Init(&NVIC_InitStructure);	
+	
+	NVIC_InitStructure.NVIC_IRQChannel=KEY2_INT_EXTI_IRQ;//配置KEY1的中断信息
+	
+	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority=1;
+	
+	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;
+	
+	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
+	
+	NVIC_Init(&NVIC_InitStructure);	
+
+}	
+ /**
+  * @brief  初始化KEY的中断IO
+  * @param  无
+  * @retval 无
+  */
+	
+void KEY_INT_GPIO_Config(void)
+{
+		/*定义一个EXTI_InitTypeDef类型的结构体*/		
+	   EXTI_InitTypeDef EXTI_Initstructure;
+	
+			/*开启相关的复用功能AFIO外设时钟*/
+		RCC_APB2PeriphClockCmd(GPIO_AFIO_CLK, ENABLE);
+	  
+	  NVIC_Configuration();//配置中断控制器
+	
+	
+	  /*下面根据EXTI_InitTypeDef结构体设置相关内容*/
+	/*KEY1的外部中断基础设置*/
+			/*配置KEY1对应EXTI1的输入线，告知端口port组别和具体引脚pin编号*/
+    GPIO_EXTILineConfig(KEY1_INT_EXTI_PORTSOURCE,KEY1_INT_EXTI_PINSOURCE);
+	
+		EXTI_Initstructure.EXTI_Line=KEY1_INT_EXTI_LINE;  //1、选择中断输入线  
+		EXTI_Initstructure.EXTI_Mode=EXTI_Mode_Interrupt; //2、选择中断模式--中断来源  
+		EXTI_Initstructure.EXTI_Trigger=EXTI_Trigger_Falling; //3、设置外部中断触发的模式--下降沿 
+		EXTI_Initstructure.EXTI_LineCmd=ENABLE;      //4、开启屏蔽寄存器，打通硬件触发通道 
+	  EXTI_Init(&EXTI_Initstructure);             //5、设置生效
+	
+		/*KEY2的外部中断基础设置*/		
+		/*配置KEY2对应EXTI1的输入线，告知端口port组别和具体引脚pin编号*/
+    GPIO_EXTILineConfig(KEY2_INT_EXTI_PORTSOURCE,KEY2_INT_EXTI_PINSOURCE);
+		
+		EXTI_Initstructure.EXTI_Line=KEY2_INT_EXTI_LINE;  //1、选择中断输入线  ，KEY2 只有这个和KEY1不一样，其余相同
+	 //下面设置内容可以不重复
+		EXTI_Initstructure.EXTI_Mode=EXTI_Mode_Interrupt; //2、选择中断模式--中断来源  
+		EXTI_Initstructure.EXTI_Trigger=EXTI_Trigger_Falling; //3、设置外部中断触发的模式--下降沿 
+		EXTI_Initstructure.EXTI_LineCmd=ENABLE;      //4、开启屏蔽寄存器，打通硬件触发通道 
+	  EXTI_Init(&EXTI_Initstructure);             //5、设置生效
 }
 
  /**

@@ -126,7 +126,7 @@ void KEY_EXTI_GPIO_Config(void)
 	
 		NVIC_Configuration();//配置中断控制器
 	
-		/*配置KEY1对应EXTI1的信号源*/
+		/*配置KEY1对应EXTI1的输入线，告知端口port组别和具体引脚pin编号*/
     GPIO_EXTILineConfig(KEY1_INT_EXIT_PORTSOURCE,KEY1_INT_EXIT_PINSOURCE);
 		
 		EXTI_Initstructure.EXTI_Line = KEY1_INT_EXIT_LINE;
@@ -134,7 +134,7 @@ void KEY_EXTI_GPIO_Config(void)
 	/*EXTI1中断模式*/
 		EXTI_Initstructure.EXTI_Mode = EXTI_Mode_Interrupt;
 	
-	/*设置下降沿中断*/
+	/*设置触发的方式中断*/
 		EXTI_Initstructure.EXTI_Trigger = EXTI_Trigger_Falling;
 		
 		EXTI_Initstructure.EXTI_LineCmd = ENABLE;
