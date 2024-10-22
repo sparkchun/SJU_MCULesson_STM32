@@ -409,6 +409,11 @@
               <FileType>5</FileType>
               <FilePath>..\Libraries\CMSIS\stm32f10x.h</FilePath>
             </File>
+            <File>
+              <FileName>core_cm3.h</FileName>
+              <FileType>9</FileType>
+              <FilePath>..\Libraries\CMSIS\core_cm3.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
