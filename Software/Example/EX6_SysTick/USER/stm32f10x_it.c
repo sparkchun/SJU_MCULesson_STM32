@@ -123,10 +123,15 @@ void PendSV_Handler(void)
   * @参数   无
   * @返回值 无
 ***------------------------------------------------------*/
-extern u32 SysTick_Counter;
+extern uint8_t SysTick_1ms_flag; 
 void SysTick_Handler(void)
 {
-
+   static uint16_t counter;
+	 if(++counter<501) SysTick_1ms_flag=1; //前500ms 设置标识为1
+	 else if(counter<1000) SysTick_1ms_flag=2;//后500ms 设置标识为2
+	 else {counter=0;SysTick_1ms_flag=0;}//超过1000ms复位相关变量
+		
+		
 }
 
  /*******************************************************************************

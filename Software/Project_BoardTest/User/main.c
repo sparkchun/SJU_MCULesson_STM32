@@ -12,6 +12,10 @@
 #include "bsp_DHT11.h"   
 #include "bsp_DS18B20.h" 
 #include "bsp_ec11.h"  
+#include "systick.h"
+
+
+uint8_t SysTick_1ms_flag; 
 
 void Delay(__IO uint32_t nCount)	 //简单的延时函数
 {
@@ -228,6 +232,22 @@ void Test_1_Wire(void)
  
 }
 
+
+void LED_FLASH_SysTick_delay(void)
+{
+	LED4_ON;
+	Delay_us_SysTick(10);
+	LED4_OFF;
+	Delay_us_SysTick(10);
+}
+ 
+void LED_FLASH_SysyTick_INT(void)
+{
+	if(SysTick_1ms_flag==1) LED4_ON;
+	else if(SysTick_1ms_flag==2) LED4_OFF;
+	
+}
+
 /*硬件初始化 */
 void HardWare_Init(void)
 {
@@ -241,6 +261,8 @@ void HardWare_Init(void)
  		LRA_GPIO_Config();//线性马达端口初始化
 
  		Seg7_GPIO_Config(); //数码管驱动芯片74HC595控制端口初始化
+	
+		SysTick_Int_1msConfig();//systick定时器中断 初始化
 //	
   	USART_Config();//USART1端口初始化   	
 //	
@@ -273,6 +295,9 @@ int main(void)
 			Test_W2812B();     // 测试W2812B LED
 			RGB_Breath();      //W2812B LED呼吸灯效果测试
  			  Test_1_Wire();     // 测试温度传感器,由UART口输出温湿度信息
+		
+	//	LED_FLASH_SysTick_delay();两个二选一
+		LED_FLASH_SysyTick_INT();
 			//输入读取测试
 		  // Test_KEY_Process();// 测试按键，不与其他测试项目同时运行
 			//Test_KEY();        // 测试按键，不与其他测试项目同时运行

@@ -1,0 +1,16 @@
+..\output\systick_delay.o: ..\USER\systick_delay.c
+..\output\systick_delay.o: ..\USER\systick_delay.h
+..\output\systick_delay.o: ..\Libraries\CMSIS\stm32f10x.h
+..\output\systick_delay.o: ..\Libraries\CMSIS\core_cm3.h
+..\output\systick_delay.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+..\output\systick_delay.o: ..\Libraries\CMSIS\system_stm32f10x.h
+..\output\systick_delay.o: ..\Libraries\CMSIS\stm32f10x_conf.h
+..\output\systick_delay.o: ..\Libraries\FWlib\inc\stm32f10x_adc.h
+..\output\systick_delay.o: ..\Libraries\CMSIS\stm32f10x.h
+..\output\systick_delay.o: ..\Libraries\FWlib\inc\stm32f10x_exti.h
+..\output\systick_delay.o: ..\Libraries\FWlib\inc\stm32f10x_gpio.h
+..\output\systick_delay.o: ..\Libraries\FWlib\inc\stm32f10x_rcc.h
+..\output\systick_delay.o: ..\Libraries\FWlib\inc\stm32f10x_rtc.h
+..\output\systick_delay.o: ..\Libraries\FWlib\inc\stm32f10x_tim.h
+..\output\systick_delay.o: ..\Libraries\FWlib\inc\stm32f10x_usart.h
+..\output\systick_delay.o: ..\Libraries\FWlib\inc\misc.h

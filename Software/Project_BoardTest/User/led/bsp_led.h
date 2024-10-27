@@ -17,8 +17,8 @@
 #define LED7_GPIO_CLK 	    RCC_APB2Periph_GPIOB		/* GPIOÊ±ÖÓ */
 #define LED7_GPIO_PIN		    GPIO_Pin_7		 	        /* GPIOÒý½Å */
 
-#define LED4_OFF GPIO_SetBits(LED4_6_GPIO_PORT,LED4_GPIO_PIN);  // Ãð
-#define LED4_ON GPIO_ResetBits(LED4_6_GPIO_PORT,LED4_GPIO_PIN);  // ÁÁ
+#define LED4_OFF GPIO_SetBits(LED4_6_GPIO_PORT,LED4_GPIO_PIN)  // Ãð
+#define LED4_ON GPIO_ResetBits(LED4_6_GPIO_PORT,LED4_GPIO_PIN)  // ÁÁ
 
 #define LED5_OFF GPIO_SetBits(LED4_6_GPIO_PORT,LED5_GPIO_PIN);  // Ãð
 #define LED5_ON GPIO_ResetBits(LED4_6_GPIO_PORT,LED5_GPIO_PIN);  // ÁÁ

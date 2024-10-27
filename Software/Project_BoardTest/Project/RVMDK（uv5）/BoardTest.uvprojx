@@ -609,6 +609,11 @@
               <FileType>1</FileType>
               <FilePath>..\..\User\bsp_key.c</FilePath>
             </File>
+            <File>
+              <FileName>systick.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\systick.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

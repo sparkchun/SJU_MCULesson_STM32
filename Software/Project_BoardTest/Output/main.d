@@ -39,3 +39,4 @@
 ..\..\output\main.o: ..\..\User\bsp_DHT11.h
 ..\..\output\main.o: ..\..\User\bsp_DS18B20.h
 ..\..\output\main.o: ..\..\User\bsp_ec11.h
+..\..\output\main.o: ..\..\User\systick.h

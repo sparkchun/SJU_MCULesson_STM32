@@ -22,7 +22,12 @@
 #include "bsp_key.h"
 #include "bsp_lra.h"
 #include "bsp_seg7.h"
-#include "systick_delay.h"
+#include "systick.h"
+
+
+ 
+uint8_t SysTick_1ms_flag; 
+
 
 /**
   * @brief  最大秒级延时函数
@@ -187,14 +192,21 @@ void Seg7_Test(void)
   * @param  None
   * @retval None
 **/
-void LED_Flash_systick(void)
-{
-	LED_Flash_Task1();
-	Delay_Nms(500);
-	LED_Flash_Task2();
-	Delay_Nms(500);
-} 
 
+
+void LED_FLASH_SysTick_delay(void)
+{
+	LED4_ON;
+	Delay_us_SysTick(10);
+	LED4_OFF;
+	Delay_us_SysTick(10);
+}
+ 
+void LED_FLASH_SysyTick_INT(void)
+{
+	if(SysTick_1ms_flag==1) LED4_ON;
+	else if(SysTick_1ms_flag==2) LED4_OFF;
+}
 /**
   * @brief  硬件初始化函数
   * @param  None
@@ -208,8 +220,8 @@ void HW_Init(void)
 	  KEY_INT_GPIO_Config();
 		LRA_GPIO_Config(); 	//Init LRA I/O
 		H595_GPIO_Config();// Init SEG7 I/O
-    Systick_Delay();//设置systick时钟来源的频率
-}
+		SysTick_Int_1msConfig();
+ }
 /**
   * @brief  main函数
   * @param  None
@@ -221,8 +233,9 @@ int main(void)
 	Seg7_Test();//数码管显示
 	while(1)
 	{ 
-		  LED_Flash_systick();
-		//Loop_Task();//循环任务
+		LED_FLASH_SysyTick_INT();
+ 		//LED_FLASH_SysTick_delay();
+	//Loop_Task();//循环任务
 		//Loop_Task_KEY();//循环检测按键动作并执行按键任务
 	}
 }
