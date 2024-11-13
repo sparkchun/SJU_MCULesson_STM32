@@ -57,8 +57,24 @@
 ### 3. 引脚分配图   
 <img src=" https://foruda.gitee.com/images/1726110651489212334/8133ecc8_7406524.png" width="600" height="500" alt="stm32c8t6_EBK_HW_Layout.png" align=center />  
 
+## 三、例程文件夹 
+### 3.1、基础案例递增组  
+在案例0基础上逐个增加外设功能的基础案例   
+1. EX0_LED      案例0-4个LED控制 
+2. EX1_Buzzer 案例1-增加蜂鸣器控制 
+3. EX2_KEY    案例2-增加按键识别功能--delay演示状态机扫描法
+4. EX3_LRA    案例3-增加线性马达震动反馈功能
+5. EX4_1_Seg7_Regularize  案例4.1 对案例4进行函数封装规整 
+6. EX4_Seg7    案例4-增加数码管显示功能
+7. EX5_KEY_EXTI   案例5- 增加按键中断功能，实现蜂鸣器简单控制
+8. EX6_SYSTICK-副本  案例6- 增加systick实现延时和定时中断  
+SYSTICK 详细讲解文章链接 https://blog.csdn.net/zhunyan/article/details/143221247
+9. EX7_Tim     案例7-增加通用定时器TIM2的使用案例，实现1秒周期内蜂鸣器响亮控制
 
-### 4. IO分配表  
+### 3.2、综合应用案例组
+1.  EX_Template   综合案例， 包含外设测试复杂控制功能实现
+2. EX_Template - 副本  
+## 四. IO分配表  
 [点击查看IO--外设分配图](https://gitee.com/sparkstudiosju/SJU_MCULesson_STM32/raw/master/Hardware/%E5%8D%95%E7%89%87%E6%9C%BAIO-%E5%A4%96%E8%AE%BE%E5%88%86%E9%85%8D%E8%A1%A8.png)
 
 | **序号** | **IO类型** | **外设及端口名称**       | **IO口** | **复用**   | **备注**                                                                                                                          |
