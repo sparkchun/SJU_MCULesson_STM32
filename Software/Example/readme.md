@@ -8,7 +8,7 @@
 5. EX4_1_Seg7_Regularize  案例4.1 对案例4进行函数封装规整 
 6. EX4_Seg7    案例4-增加数码管显示功能
 7. EX5_KEY_EXTI   案例5- 增加按键中断功能，实现蜂鸣器简单控制
-8. EX6_SYSTICK-副本  案例6- 增加systick实现延时和定时中断
+8. EX6_SYSTICK-副本  案例6- 增加systick实现延时和定时中断  
 SYSTICK 详细讲解文章链接 https://blog.csdn.net/zhunyan/article/details/143221247
 9. EX7_Tim     案例7-增加通用定时器TIM2的使用案例，实现1秒周期内蜂鸣器响亮控制
 
