@@ -2,6 +2,8 @@
 #include "stm32f10x_gpio.h"
 #include "bsp_buzzer.h" 
 #include "bsp_key.h"
+
+
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
@@ -476,6 +478,7 @@ void TIM1_TRG_COM_IRQHandler(void)
 void TIM1_CC_IRQHandler(void)
 {
 }
+
 
 /*******************************************************************************
 * Function Name  : TIM2_IRQHandler
