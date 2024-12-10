@@ -1,0 +1,27 @@
+--cpu Cortex-M3
+"..\output\startup_stm32f10x_md.o"
+"..\output\core_cm3.o"
+"..\output\system_stm32f10x.o"
+"..\output\misc.o"
+"..\output\stm32f10x_exti.o"
+"..\output\stm32f10x_gpio.o"
+"..\output\stm32f10x_rcc.o"
+"..\output\stm32f10x_rtc.o"
+"..\output\stm32f10x_usart.o"
+"..\output\stm32f10x_tim.o"
+"..\output\stm32f10x_adc.o"
+"..\output\main.o"
+"..\output\stm32f10x_it.o"
+"..\output\systick.o"
+"..\output\bsp_tim.o"
+"..\output\bsp_uart.o"
+"..\output\bsp_led.o"
+"..\output\bsp_buzzer.o"
+"..\output\bsp_key.o"
+"..\output\bsp_lra.o"
+"..\output\bsp_seg7.o"
+"..\output\bsp_adc.o"
+--strict --scatter "..\Output\EX9_ADC_Basic.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "..\Listings\EX9_ADC_Basic.map" -o ..\Output\EX9_ADC_Basic.axf

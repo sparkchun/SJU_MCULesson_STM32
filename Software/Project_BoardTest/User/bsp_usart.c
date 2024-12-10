@@ -16,6 +16,7 @@
   */ 
 	
 #include "bsp_usart.h"
+#include <stdio.h>
 
  /**
   * @brief  配置嵌套向量中断控制器NVIC
@@ -79,10 +80,12 @@ void USART_Config(void)
 	// 配置校验位
 	USART_InitStructure.USART_Parity = USART_Parity_No ;
 	// 配置硬件流控制
-	USART_InitStructure.USART_HardwareFlowControl = 
-	USART_HardwareFlowControl_None;
+	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
+	
 	// 配置工作模式，收发一起
 	USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;
+	
+	 
 	// 完成串口的初始化配置
 	USART_Init(DEBUG_USARTx, &USART_InitStructure);
 	

@@ -14,8 +14,8 @@ void Tim_Init_Config(void)
 		//定时器计数模式--向上计数
 		TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;
 		// 时钟分频因子 --设置不同系数，观察对计数脉冲周期（频率）的影响
-		TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;
-		
+		TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV4;
+		// 重复计数寄存器，著有TIM1和TIM8有这个单元，才需要设置，通用定时器赋值0
 		TIM_TimeBaseStructure.TIM_RepetitionCounter = 0;
 	  
 	  // 初始化定时器
