@@ -68,3 +68,43 @@ void LED_ALL_OFF(void)
 		LED6_OFF;
 		LED7_OFF;
 }
+void ControlLEDs(uint8_t ledCount)
+{
+    // ¸ù¾Ý ledCount ÁÁÃðµÆ
+    switch (ledCount)
+    {
+        case 0:
+            LED7_OFF; // Ãð LED7
+            LED6_OFF; // Ãð LED6
+            LED5_OFF; // Ãð LED5
+            LED4_OFF; // Ãð LED4
+            break;
+        case 1:
+            LED7_ON;  // ÁÁ LED7
+            LED6_OFF; // Ãð LED6
+            LED5_OFF; // Ãð LED5
+            LED4_OFF; // Ãð LED4
+            break;
+        case 2:
+            LED7_ON;  // ÁÁ LED7
+            LED6_ON;  // ÁÁ LED6
+            LED5_OFF; // Ãð LED5
+            LED4_OFF; // Ãð LED4
+            break;
+        case 3:
+            LED7_ON;  // ÁÁ LED7
+            LED6_ON;  // ÁÁ LED6
+            LED5_ON;  // ÁÁ LED5
+            LED4_OFF; // Ãð LED4
+            break;
+        case 4:
+            LED7_ON;  // ÁÁ LED7
+            LED6_ON;  // ÁÁ LED6
+            LED5_ON;  // ÁÁ LED5
+            LED4_ON;  // ÁÁ LED4
+            break;
+        default:
+            // ³¬³ö·¶Î§£¬²»×öÈÎºÎ²Ù×÷
+            break;
+    }
+}

@@ -240,7 +240,26 @@ int main(void)
 		
 	 // 计算实际输入电压
 		float voltage = (adcValue / 4095.0) * 3.323; // 计算电压值
-			
+		if(voltage > (3.3*0.9))	
+		{
+			ControlLEDs(4);
+		}
+		else 	if(voltage > (3.3*0.7))	
+		{
+			ControlLEDs(3);
+		}
+		else 	if(voltage > (3.3*0.4))	
+		{
+			ControlLEDs(2);
+		}
+		else 	if(voltage > (3.3*0.15))	
+		{
+			ControlLEDs(1);
+		}
+		else 	 
+		{
+			ControlLEDs(0);
+		}
 		// 直接使用 printf 输出
     printf("ADC Value: %lu, Voltage: %.3f V\r\n", adcValue, voltage);
 			// 准备输出的字符串			
@@ -249,7 +268,7 @@ int main(void)
 		//USART_SendString(Debug_USARTx,"this is my first hello\n");
 		 // printf(" \n");//USART_SendByte(Debug_USARTx,'b'); 
 		
-			SysTick_Delay_ms(1000);
+			SysTick_Delay_ms(200);
 	//	
 //			if(Tim_1s_event_Flag)BUZZER_ON;
 //			else BUZZER_OFF;

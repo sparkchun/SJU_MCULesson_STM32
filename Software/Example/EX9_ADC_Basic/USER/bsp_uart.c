@@ -71,7 +71,7 @@ void DebugUsart_Config(void)
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
 	NVIC_Init(&NVIC_InitStructure);
 	
-	USART_ITConfig(Debug_USARTx,USART_IT_RXNE,ENABLE);//开启接收中断
+	//USART_ITConfig(Debug_USARTx,USART_IT_RXNE,ENABLE);//开启接收中断
 }
 
 

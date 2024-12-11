@@ -35,5 +35,5 @@
 void LED_GPIO_Config(void);
 void LED_InitState(void);
 void LED_ALL_OFF(void);
-
+void ControlLEDs(uint8_t ledCount);
 #endif

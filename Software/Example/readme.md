@@ -11,6 +11,9 @@
 8. EX6_SYSTICK-副本  案例6- 增加systick实现延时和定时中断  
 SYSTICK 详细讲解文章链接 https://blog.csdn.net/zhunyan/article/details/143221247
 9. EX7_Tim     案例7-增加通用定时器TIM2的使用案例，实现1秒周期内蜂鸣器响亮控制
+10. EX8_UARTBasic	案例8-增加串口USART1的基本发送功能，并将printf重定向到USART1,可以发送字符串
+11. EX8_UARTpro	  案例8pro-增加串口接收和回显功能。
+12. EX9_ADC       案例9--增加ADC功能，ADC1-IN0采集电位器电压转为数字量并通过公式转为模拟电压，通过usart1输出。同时4个LED用于演示指示电量
 
 ### 二、综合应用案例组
 1.  EX_Template   综合案例， 包含外设测试复杂控制功能实现
