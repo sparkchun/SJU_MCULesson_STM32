@@ -210,12 +210,12 @@ void LED_Flash_SystickMsDelay(void)
 **/
 void HW_Init(void)
 {
-		LED_GPIO_Config();   //LED灯初始化
-		BUZZER_GPIO_Config();//蜂鸣器初始化
-		KEY_GPIO_Config();	//按键初始化
-	  KEY_INT_GPIO_Config();
-		LRA_GPIO_Config(); 	//Init LRA I/O
-		H595_GPIO_Config();// Init SEG7 I/O
+//		LED_GPIO_Config();   //LED灯初始化
+//		BUZZER_GPIO_Config();//蜂鸣器初始化
+//		KEY_GPIO_Config();	//按键初始化
+//	  KEY_INT_GPIO_Config();
+//		LRA_GPIO_Config(); 	//Init LRA I/O
+//		H595_GPIO_Config();// Init SEG7 I/O
 	  //Tim_Config_NVIC_Init(); //初始化定时器
 		DebugUsart_Config();
 		ADCx_Init();

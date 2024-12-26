@@ -26,6 +26,8 @@
 #include "bsp_tim.h"
 #include "bsp_uart.h"
 
+uint8_t uart_cmd=0;
+uint8_t uart_flag=0;
 uint16_t systick_flag=0;
 
 uint8_t Tim_1s_event_Flag=0; //1秒周期内事件标识。自己可以重新取名
@@ -202,6 +204,39 @@ void LED_Flash_SystickMsDelay(void)
 	SysTick_Delay_us(1);
 }
 
+void UART_CMD_PROCESS(uint8_t rec)
+{
+	// 根据接收到的字符执行相应的操作
+			switch(rec)
+			{
+					case '1':
+					case 0x01:	
+				  case 0x5a:
+							// 当接收到字符 '1' 时，初始化 LED 状态并关闭蜂鸣器
+							LED_InitState(); // 初始化 LED 状态
+							BUZZER_OFF;      // 关闭蜂鸣器
+					    uart_cmd=0;
+							break;          // 结束当前 case，跳出 switch
+
+					case '2': 
+					case 0x02:
+					case 0xa5:
+							// 当接收到字符 '2' 时，关闭所有 LED 并开启蜂鸣器
+							LED_ALL_OFF();  // 关闭所有 LED
+							BUZZER_ON;      // 开启蜂鸣器
+					    uart_cmd=0;
+							break;          // 结束当前 case，跳出 switch
+
+					case '3':
+							// 当接收到字符 '3' 时，不执行任何操作
+							break;          // 直接跳出 switch
+
+					default:
+							// 如果接收到的字符不在 '1'、'2'、'3' 中，什么都不做
+							break;          // 结束 switch
+			}
+}
+
 /**
   * @brief  硬件初始化函数
   * @param  None
@@ -225,12 +260,20 @@ void HW_Init(void)
 **/
 int main(void)
 {
+	uint8_t dattt=127;
+	uint8_t temppp[3];
 	HW_Init();//硬件初始化
 	Seg7_Test();//数码管显示	
 	USART_SendString(Debug_USARTx,"this is my first hello !\n");
 	printf(" \n");
+	printf("%d\n",dattt);
 	while(1)
-	{   
+	{  
+		if(uart_flag)		
+		{		
+			UART_CMD_PROCESS(uart_cmd);
+			uart_flag=0;
+		}
 		//USART_SendString(Debug_USARTx,"this is my first hello\n");
 		 // printf(" \n");//USART_SendByte(Debug_USARTx,'b'); 
 			SysTick_Delay_ms(1000);

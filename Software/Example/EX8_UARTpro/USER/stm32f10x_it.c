@@ -591,7 +591,8 @@ void SPI1_IRQHandler(void)
 void SPI2_IRQHandler(void)
 {
 }
-
+extern uint8_t uart_cmd;
+extern uint8_t uart_flag;
 /*******************************************************************************
 * Function Name  : USART1_IRQHandler
 * Description    : This function handles USART1 global interrupt request.
@@ -601,35 +602,32 @@ void SPI2_IRQHandler(void)
 *******************************************************************************/
 void USART1_IRQHandler(void)
 {
-// 	static uint8_t Times=0;
+ 	static uint8_t rec_cnt=0;
  	char temp=0;
 	if(USART_GetITStatus(USART1, USART_IT_RXNE) != RESET)
  	{   			
       temp = USART_ReceiveData(USART1);  						//读取接收到的数据
 		  USART_SendData(USART1,temp); //将接收到的内容回复给UART，实现回显功能
-// 根据接收到的字符执行相应的操作
-			switch(temp)
+			//uart_cmd=temp;
+		  switch(rec_cnt)
 			{
-					case '1': 
-							// 当接收到字符 '1' 时，初始化 LED 状态并关闭蜂鸣器
-							LED_InitState(); // 初始化 LED 状态
-							BUZZER_OFF;      // 关闭蜂鸣器
-							break;          // 结束当前 case，跳出 switch
-
-					case '2': 
-							// 当接收到字符 '2' 时，关闭所有 LED 并开启蜂鸣器
-							LED_ALL_OFF();  // 关闭所有 LED
-							BUZZER_ON;      // 开启蜂鸣器
-							break;          // 结束当前 case，跳出 switch
-
-					case '3':
-							// 当接收到字符 '3' 时，不执行任何操作
-							break;          // 直接跳出 switch
-
-					default:
-							// 如果接收到的字符不在 '1'、'2'、'3' 中，什么都不做
-							break;          // 结束 switch
-			}
+				case 0:
+					if(temp==0x0a)rec_cnt++;//如果第一个是0x0a继续接收
+					break;
+				case 1:					
+					 rec_cnt++;
+						uart_cmd=temp;
+					break;
+				case 2:
+					if(temp==0x5a)uart_flag=1;//如果第一个是0x0a继续接收
+					else uart_flag=0;
+				  rec_cnt=0;
+					break;
+				default:
+					rec_cnt=0;
+				  uart_flag=0;
+				break;
+			}				
 	}
 }
 
