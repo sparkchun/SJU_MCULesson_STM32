@@ -1,0 +1,128 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: μVision V5.38.0.0
+Copyright (C) 2022 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: chun sparkStudio, sju, LIC=YA39H-WGTAN-EVI1R-KA782-MN30A-AZAD0
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.38.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARM_Compiler_5.06\Bin
+C Compiler:      Armcc.exe V5.06 update 7 (build 960)
+Assembler:       Armasm.exe V5.06 update 7 (build 960)
+Linker/Locator:  ArmLink.exe V5.06 update 7 (build 960)
+Library Manager: ArmAr.exe V5.06 update 7 (build 960)
+Hex Converter:   FromElf.exe V5.06 update 7 (build 960)
+CPU DLL:         SARMCM3.DLL V5.38.0.0
+Dialog DLL:      DCM.DLL V1.17.5.0
+Target DLL:      CMSIS_AGDI.dll V1.33.15.0
+Dialog DLL:      TCM.DLL V1.56.4.0
+ 
+<h2>Project:</h2>
+F:\WORKSPACE\单片机课程\SJU_MCULesson_STM32\Software\Example\PRJ01_LCD\Project\PRJ01_LCD.uvprojx
+Project File Date:  01/03/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 7 (build 960)', folder: 'C:\Keil_v5\ARM\ARM_Compiler_5.06\Bin'
+Rebuild target 'PRJ01_LCD'
+assembling startup_stm32f10x_md.s...
+compiling stm32f10x_gpio.c...
+compiling misc.c...
+compiling core_cm3.c...
+compiling stm32f10x_exti.c...
+compiling system_stm32f10x.c...
+compiling stm32f10x_tim.c...
+compiling stm32f10x_rtc.c...
+compiling stm32f10x_usart.c...
+compiling stm32f10x_rcc.c...
+compiling stm32f10x_adc.c...
+compiling main.c...
+..\BSP\DCHMI\hmi_driver.h(73): warning:  #1295-D: Deprecated declaration GUI_CleanScreen - give arg types
+  void GUI_CleanScreen();
+..\BSP\DCHMI\hmi_driver.h(270): warning:  #1295-D: Deprecated declaration CalibrateTouchPane - give arg types
+  void	CalibrateTouchPane();
+..\BSP\DCHMI\hmi_driver.h(275): warning:  #1295-D: Deprecated declaration TestTouchPane - give arg types
+  void TestTouchPane();
+..\BSP\DCHMI\hmi_driver.h(624): warning:  #1295-D: Deprecated declaration BatchEnd - give arg types
+  void BatchEnd();
+..\BSP\DCHMI\hmi_driver.h(720): warning:  #1295-D: Deprecated declaration FlashEndSaveControl - give arg types
+  void FlashEndSaveControl();
+..\BSP\DCHMI\cmd_queue.h(36): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\DCHMI\cmd_process.h(74): warning:  #1295-D: Deprecated declaration NOTIFYHandShake - give arg types
+  void NOTIFYHandShake();
+..\USER\main.c(258): warning:  #177-D: variable "buffer"  was declared but never referenced
+  	char buffer[100];
+..\USER\main.c(439): warning:  #167-D: argument of type "unsigned char *" is incompatible with parameter of type "const char *__restrict__"
+          sscanf(str,"%ld",&value);                                                    //把字符串转换为整数 
+..\USER\main.c(547): warning:  #1-D: last line of file ends without a newline
+  }
+..\USER\main.c: 10 warnings, 0 errors
+compiling systick.c...
+compiling BSP_Buzzer.c...
+compiling bsp_uart.c...
+compiling BSP_LED.C...
+compiling stm32f10x_it.c...
+compiling bsp_tim.c...
+compiling BSP_LRA.C...
+compiling BSP_ADC.c...
+..\BSP\BSP_ADC.c(98): warning:  #1-D: last line of file ends without a newline
+  }
+..\BSP\BSP_ADC.c(67): warning:  #177-D: function "ADC_NVIC_Config"  was declared but never referenced
+  static void ADC_NVIC_Config(void)
+..\BSP\BSP_ADC.c: 2 warnings, 0 errors
+compiling BSP_KEY.C...
+compiling BSP_Seg7.c...
+compiling cmd_queue.c...
+..\BSP\DCHMI\hmi_driver.h(73): warning:  #1295-D: Deprecated declaration GUI_CleanScreen - give arg types
+  void GUI_CleanScreen();
+..\BSP\DCHMI\hmi_driver.h(270): warning:  #1295-D: Deprecated declaration CalibrateTouchPane - give arg types
+  void	CalibrateTouchPane();
+..\BSP\DCHMI\hmi_driver.h(275): warning:  #1295-D: Deprecated declaration TestTouchPane - give arg types
+  void TestTouchPane();
+..\BSP\DCHMI\hmi_driver.h(624): warning:  #1295-D: Deprecated declaration BatchEnd - give arg types
+  void BatchEnd();
+..\BSP\DCHMI\hmi_driver.h(720): warning:  #1295-D: Deprecated declaration FlashEndSaveControl - give arg types
+  void FlashEndSaveControl();
+..\BSP\DCHMI\cmd_queue.h(36): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\DCHMI\cmd_queue.c(118): warning:  #1-D: last line of file ends without a newline
+  }
+..\BSP\DCHMI\cmd_queue.c: 7 warnings, 0 errors
+compiling hmi_user_uart.c...
+compiling hmi_driver.c...
+..\BSP\DCHMI\hmi_driver.h(73): warning:  #1295-D: Deprecated declaration GUI_CleanScreen - give arg types
+  void GUI_CleanScreen();
+..\BSP\DCHMI\hmi_driver.h(270): warning:  #1295-D: Deprecated declaration CalibrateTouchPane - give arg types
+  void	CalibrateTouchPane();
+..\BSP\DCHMI\hmi_driver.h(275): warning:  #1295-D: Deprecated declaration TestTouchPane - give arg types
+  void TestTouchPane();
+..\BSP\DCHMI\hmi_driver.h(624): warning:  #1295-D: Deprecated declaration BatchEnd - give arg types
+  void BatchEnd();
+..\BSP\DCHMI\hmi_driver.h(720): warning:  #1295-D: Deprecated declaration FlashEndSaveControl - give arg types
+  void FlashEndSaveControl();
+..\BSP\DCHMI\hmi_driver.c(2001): warning:  #1-D: last line of file ends without a newline
+  }
+..\BSP\DCHMI\hmi_driver.c: 6 warnings, 0 errors
+linking...
+Program Size: Code=10872 RO-data=716 RW-data=64 ZI-data=2216  
+FromELF: creating hex file...
+"..\Output\PRJ01_LCD.axf" - 0 Error(s), 25 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.STM32F1xx_DFP.2.4.1.pack
+                Keil.STM32F1xx_DFP.2.4.1
+                STMicroelectronics STM32F1 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  C:/Users/sparkStudio/AppData/Local/Arm/Packs/Keil/STM32F1xx_DFP/2.4.1/Device/Include
+
+<h2>Collection of Component Files used:</h2>
+Build Time Elapsed:  00:00:05
+</pre>
+</body>
+</html>

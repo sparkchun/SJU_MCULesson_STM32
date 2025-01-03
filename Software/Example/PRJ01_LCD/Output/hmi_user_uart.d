@@ -1,0 +1,17 @@
+..\output\hmi_user_uart.o: ..\BSP\DCHMI\hmi_user_uart.c
+..\output\hmi_user_uart.o: ..\BSP\DCHMI\hmi_user_uart.h
+..\output\hmi_user_uart.o: ..\USER\stm32f10x_it.h
+..\output\hmi_user_uart.o: ..\Libraries\CMSIS\stm32f10x.h
+..\output\hmi_user_uart.o: ..\Libraries\CMSIS\core_cm3.h
+..\output\hmi_user_uart.o: C:\Keil_v5\ARM\ARM_Compiler_5.06\Bin\..\include\stdint.h
+..\output\hmi_user_uart.o: ..\Libraries\CMSIS\system_stm32f10x.h
+..\output\hmi_user_uart.o: ..\Libraries\CMSIS\stm32f10x_conf.h
+..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\stm32f10x_adc.h
+..\output\hmi_user_uart.o: ..\Libraries\CMSIS\stm32f10x.h
+..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\stm32f10x_exti.h
+..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\stm32f10x_gpio.h
+..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\stm32f10x_rcc.h
+..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\stm32f10x_rtc.h
+..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\stm32f10x_tim.h
+..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\stm32f10x_usart.h
+..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\misc.h
