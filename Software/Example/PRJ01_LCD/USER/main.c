@@ -25,11 +25,30 @@
 #include "bsp_tim.h"
 #include "bsp_uart.h"
 #include "bsp_adc.h"
+#include "bsp_DHT11.h" 
 
 #include "hmi_driver.h"
 #include "hmi_user_uart.h"
 #include "cmd_queue.h"
 #include "cmd_process.h"
+
+// 定义错误枚举,根据硬件实际情况删减
+typedef enum {
+    ERROR_NONE = 0x00,      // 无错误
+    ERROR_DHT11 = 0x01,     // DHT11传感器故障
+    ERROR_MOTOR = 0x02,     // 电机故障
+    ERROR_LIGHT_SENSOR = 0x04, // 光敏电阻故障
+    ERROR_OTHER = 0x08      // 其他故障
+} ErrorCode;
+
+// 定义系统状态
+typedef enum {
+    SYSTEM_NORMAL,  // 系统正常
+    SYSTEM_ALARM    // 系统报警
+} SystemState;
+
+
+uint8_t HardError_Flag=0;
 
 uint16_t systick_flag=0;
 
@@ -222,21 +241,48 @@ void HMI_Process(void)
 }
 
 /**
+ * @brief 温度传感器测试函数
+ * @details 读取DHT11和DS18B20的温度数据并通过UART上传
+ */
+void Test_1_Wire(void)
+{		
+		DHT11_Data dht11_data ;
+		float TH_ds18b20;	
+    dht11_data = DHT11_Read(); // 读取DHT11温湿度数据
+    printf("DTH11: H=%.1f%% T=%.1f , DATA=%d %d %d %d sum=%d check=%d\r\n", dht11_data.humidity, dht11_data.temperature,dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],	 dht11_data.sum, dht11_data.check);
+}
+
+/**
   * @brief  硬件初始化函数
   * @param  None
   * @retval int
 **/
 void HW_Init(void)
 {
-//		LED_GPIO_Config();   //LED灯初始化
-//		BUZZER_GPIO_Config();//蜂鸣器初始化
-//		KEY_GPIO_Config();	//按键初始化
-//	  KEY_INT_GPIO_Config();
-//		LRA_GPIO_Config(); 	//Init LRA I/O
-//		H595_GPIO_Config();// Init SEG7 I/O
-	  //Tim_Config_NVIC_Init(); //初始化定时器
-		DebugUsart_Config();
-		ADCx_Init();
+  		DebugUsart_Config();                // 配置调试串口
+      printf("Init LED_GPIO......\r\n");
+   		LED_GPIO_Config();                  // LED灯初始化
+      printf("Init LED_GPIO_CONFIG Done.\r\n");
+      printf("BUZZER_GPIO......\r\n");
+  		BUZZER_GPIO_Config();               // 蜂鸣器初始化
+      printf("BUZZER_GPIO_CONFIG Done.\r\n");
+      printf("Init KEY_GPIO......\r\n");
+  		KEY_GPIO_Config();                  // 按键初始化
+      printf("KEY_GPIO Init Done.\r\n");
+      // printf("Initializing Key Interrupt GPIO...\n");
+      // KEY_INT_GPIO_Config();             // 初始化按键中断GPIO
+      // printf("Initializing LRA GPIO...\n");
+      // LRA_GPIO_Config();                  // 初始化LRA I/O
+      // printf("Initializing 7-Segment Display GPIO...\n");
+      printf("Init Timer2 ......\r\n");
+      Tim_Config_NVIC_Init();             // 初始化定时器
+      printf("Timer2 Initialized.\r\n");
+      printf("Init ADC ......\r\n");
+      ADCx_Init();                        // 初始化ADC
+      printf("ADC Initialized.\r\n");
+      printf("Init DHT11 GPIO ......\r\n");
+      DHT11_GPIO_Config();                // 初始化DHT11传感器GPIO
+      printf("DHT11 GPIO Initialized.\r\n");
 }
 /**
   * @brief  main函数
@@ -252,25 +298,22 @@ int main(void)
 	HW_Init();//硬件初始化
 	
 	//清空串口接收缓冲区                                                          
-  queue_reset();  
-	
-	Seg7_Test();//数码管显示	
-	USART_SendString(Debug_USARTx,"this is my first hello !\n");
-	printf(" \n");
+  queue_reset();		
+
 	while(1)
 	{   
 		 
     HMI_Process();  //接收串口屏数据处理                                                                    
       
-      ADCode = Read_ADC_Value(); //手动查询读取ADC转换结果
+    ADCode = Read_ADC_Value(); //手动查询读取ADC转换结果
       
-     // 计算实际输入电压
-      float voltage = ADCode * VOLTAGE_SCALE_FACTOR; // 计算电压值
+    // 计算实际输入电压
+    float voltage = ADCode * VOLTAGE_SCALE_FACTOR; // 计算电压值
 		
 		// 直接使用 printf 输出
-    printf("ADC Value: %u, Voltage: %.3f V\r\n", ADCode, voltage);
-				
-		SysTick_Delay_ms(200);
+    // printf("ADC Value: %u, Voltage: %.3f V\r\n", ADCode, voltage);
+		Test_1_Wire();	
+		SysTick_Delay_ms(1000);
 
 	}
 }

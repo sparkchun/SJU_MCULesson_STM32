@@ -1,7 +1,7 @@
 ..\output\main.o: ..\USER\main.c
 ..\output\main.o: ..\Libraries\CMSIS\stm32f10x.h
 ..\output\main.o: ..\Libraries\CMSIS\core_cm3.h
-..\output\main.o: C:\Keil_v5\ARM\ARM_Compiler_5.06\Bin\..\include\stdint.h
+..\output\main.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
 ..\output\main.o: ..\Libraries\CMSIS\system_stm32f10x.h
 ..\output\main.o: ..\Libraries\CMSIS\stm32f10x_conf.h
 ..\output\main.o: ..\Libraries\FWlib\inc\stm32f10x_adc.h
@@ -13,7 +13,7 @@
 ..\output\main.o: ..\Libraries\FWlib\inc\stm32f10x_tim.h
 ..\output\main.o: ..\Libraries\FWlib\inc\stm32f10x_usart.h
 ..\output\main.o: ..\Libraries\FWlib\inc\misc.h
-..\output\main.o: C:\Keil_v5\ARM\ARM_Compiler_5.06\Bin\..\include\stdio.h
+..\output\main.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 ..\output\main.o: ..\BSP\bsp_led.h
 ..\output\main.o: ..\BSP\bsp_buzzer.h
 ..\output\main.o: ..\BSP\bsp_key.h
@@ -23,6 +23,7 @@
 ..\output\main.o: ..\USER\bsp_tim.h
 ..\output\main.o: ..\USER\bsp_uart.h
 ..\output\main.o: ..\BSP\bsp_adc.h
+..\output\main.o: ..\BSP\bsp_DHT11.h
 ..\output\main.o: ..\BSP\DCHMI\hmi_driver.h
 ..\output\main.o: ..\BSP\DCHMI\hmi_user_uart.h
 ..\output\main.o: ..\USER\stm32f10x_it.h

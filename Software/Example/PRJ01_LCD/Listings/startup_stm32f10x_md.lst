@@ -477,10 +477,10 @@ ARM Macro Assembler    Page 8
               00000000 
 Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M3 --apcs=interw
 ork --depend=..\output\startup_stm32f10x_md.d -o..\output\startup_stm32f10x_md.
-o -IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Devic
-e\Include --predefine="__UVISION_VERSION SETA 538" --predefine="STM32F10X_MD SE
-TA 1" --list=..\listings\startup_stm32f10x_md.lst ..\Libraries\CMSIS\startup\st
-artup_stm32f10x_md.s
+o -IC:\Users\sparkchun\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.3.0\Device\
+Include --predefine="__UVISION_VERSION SETA 539" --predefine="STM32F10X_MD SETA
+ 1" --list=..\listings\startup_stm32f10x_md.lst ..\Libraries\CMSIS\startup\star
+tup_stm32f10x_md.s
 
 
 

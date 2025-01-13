@@ -493,7 +493,7 @@ void TIM2_IRQHandler(void)
 	static uint16_t Tim_Counter=0;
 	if(TIM_GetITStatus( BASIC_TIM, TIM_IT_Update) != RESET ) 
 	{	
-		  if(++Tim_Counter<500) BUZZER_ON;//不超过300个计数周期（300ms）响
+		  if(++Tim_Counter<500) BUZZER_OFF;//不超过300个计数周期（300ms）响
 			else if(Tim_Counter<1000) BUZZER_OFF;//如果超过300ms不超过1秒，不响，这里1000控制的周期
 			else Tim_Counter=0;//如果计数值超过1秒时间，重新开始计数（复位）
 

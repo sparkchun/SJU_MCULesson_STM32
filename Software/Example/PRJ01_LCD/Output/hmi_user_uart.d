@@ -3,7 +3,7 @@
 ..\output\hmi_user_uart.o: ..\USER\stm32f10x_it.h
 ..\output\hmi_user_uart.o: ..\Libraries\CMSIS\stm32f10x.h
 ..\output\hmi_user_uart.o: ..\Libraries\CMSIS\core_cm3.h
-..\output\hmi_user_uart.o: C:\Keil_v5\ARM\ARM_Compiler_5.06\Bin\..\include\stdint.h
+..\output\hmi_user_uart.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
 ..\output\hmi_user_uart.o: ..\Libraries\CMSIS\system_stm32f10x.h
 ..\output\hmi_user_uart.o: ..\Libraries\CMSIS\stm32f10x_conf.h
 ..\output\hmi_user_uart.o: ..\Libraries\FWlib\inc\stm32f10x_adc.h

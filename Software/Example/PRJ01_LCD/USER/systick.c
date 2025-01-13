@@ -1,5 +1,19 @@
 #include "systick.h"
 
+
+// 初始化SysTick定时器
+void SysTick_Init(void) 
+{
+    SysTick->LOAD = 0x00FFFFFF;  // 设置重装载值为最大值（24位）
+    SysTick->VAL = 0;            // 清除当前值
+    SysTick->CTRL = SysTick_CTRL_ENABLE_Msk;  // 启动SysTick
+}
+// 获取当前SysTick计数器的值
+uint32_t SysTick_GetValue(void) 
+{
+    return SysTick->VAL;  // 读取当前计数器的值
+}
+
 /**  ms定时--用参考时钟=9MHz
    最大1864ms
 **/

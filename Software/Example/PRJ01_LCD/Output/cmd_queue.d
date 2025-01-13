@@ -5,7 +5,7 @@
 ..\output\cmd_queue.o: ..\USER\stm32f10x_it.h
 ..\output\cmd_queue.o: ..\Libraries\CMSIS\stm32f10x.h
 ..\output\cmd_queue.o: ..\Libraries\CMSIS\core_cm3.h
-..\output\cmd_queue.o: C:\Keil_v5\ARM\ARM_Compiler_5.06\Bin\..\include\stdint.h
+..\output\cmd_queue.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
 ..\output\cmd_queue.o: ..\Libraries\CMSIS\system_stm32f10x.h
 ..\output\cmd_queue.o: ..\Libraries\CMSIS\stm32f10x_conf.h
 ..\output\cmd_queue.o: ..\Libraries\FWlib\inc\stm32f10x_adc.h

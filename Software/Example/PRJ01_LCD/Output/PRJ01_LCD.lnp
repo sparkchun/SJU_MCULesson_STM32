@@ -21,6 +21,7 @@
 "..\output\bsp_lra.o"
 "..\output\bsp_seg7.o"
 "..\output\bsp_adc.o"
+"..\output\bsp_dht11.o"
 "..\output\cmd_queue.o"
 "..\output\hmi_driver.o"
 "..\output\hmi_user_uart.o"
