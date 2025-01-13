@@ -6,17 +6,31 @@
   ******************************************************************************/ 
 #include "BSP_GPIO_WS2812B.h"
 
- uint8_t LED_Base_Color[5][5] =   
+#define NUM_LEDS 1
+#define MAX_BRIGHTNESS 255
+#define BRIGHTNESS 0.2 // è°ƒæ•´äº®åº¦ç³»æ•°ï¼ŒèŒƒå›´0.0åˆ°1.0
+
+uint8_t LED_Data[NUM_LEDS][3]; // Array to store RGB values for each LED
+
+void ws2812b_setColor(uint8_t r, uint8_t g, uint8_t b, uint16_t n)
+{
+    LED_Data[n][0] = g* ; // WS2812B uses GRB format
+    LED_Data[n][1] = r*BRIGHTNESS;
+    LED_Data[n][2] = b*BRIGHTNESS;
+}
+
+uint8_t LED_Base_Color[5][5] =   
 {  
-    {MAX_COLOUR,0,0,0,0},/* ºì */  
-    {0,MAX_COLOUR,0,0,0},/* ÂÌ */  
-    {0,0,MAX_COLOUR,0,0},/* À¶ */  
-    {0,0,0,MAX_COLOUR,0},/* °×1 */  
-    {0,0,0,0,MAX_COLOUR} /* °×2£¬µ«´ËÀıÖĞÎ´Ê¹ÓÃ */  
+    {MAX_COLOUR,0,0,0,0},/* çº¢ */  
+    {0,MAX_COLOUR,0,0,0},/* ç»¿ */  
+    {0,0,MAX_COLOUR,0,0},/* è“ */  
+    {0,0,0,MAX_COLOUR,0},/* ç™½1 */  
+    {0,0,0,0,MAX_COLOUR} /* ç™½2ï¼Œä½†æ­¤ä¾‹ä¸­æœªä½¿ç”¨ */  
 };
 
+
 /**
-  * @brief  ³õÊ¼»¯IO¿ØÖÆ¿Ú
+  * @brief  åˆå§‹åŒ–IOæ§åˆ¶å£
   * @param  
   * @retval None
   */
@@ -24,19 +38,19 @@ void ws2811_init(void)
 {
   GPIO_InitTypeDef  GPIO_InitStructure;
  	
-  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);	//Ê¹ÄÜPA¶Ë¿ÚÊ±ÖÓ
+  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);	//ä½¿èƒ½PAç«¯å£æ—¶é’Ÿ
 	
-  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_7;  //WS2811-->PA.0 ¶Ë¿ÚÅäÖÃ
-  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;  //ÍÆÍìÊä³ö
-  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; //IO¿ÚËÙ¶ÈÎª50MHz
-  GPIO_Init(GPIOA, &GPIO_InitStructure);	 //¸ù¾İÉè¶¨²ÎÊı³õÊ¼»¯GPIOA.0
-  GPIO_ResetBits(GPIOA,GPIO_Pin_7);	 //PA.0 Êä³öµÍµçÆ½	
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_7;  //WS2811-->PA.0 ç«¯å£é…ç½®
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;  //æ¨æŒ½è¾“å‡º
+  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz; //IOå£é€Ÿåº¦ä¸º50MHz
+  GPIO_Init(GPIOA, &GPIO_InitStructure);	 //æ ¹æ®è®¾å®šå‚æ•°åˆå§‹åŒ–GPIOA.0
+  GPIO_ResetBits(GPIOA,GPIO_Pin_7);	 //PA.0 è¾“å‡ºä½ç”µå¹³	
 }
 
 
 /**
-  * @brief  ws281xÄ£¿éÓÃµ½µÄÑÓÊ±º¯Êı
-  * @param  delay_num :ÑÓÊ±Êı £¨72MÏµÍ³Ê±ÖÓ£¬Ê¾²¨Æ÷²âÁ¿ÑÓÊ±Ê±¼ä =420ns+ (delay_num-1) * 130ns £©
+  * @brief  ws281xæ¨¡å—ç”¨åˆ°çš„å»¶æ—¶å‡½æ•°
+  * @param  delay_num :å»¶æ—¶æ•° ï¼ˆ72Mç³»ç»Ÿæ—¶é’Ÿï¼Œç¤ºæ³¢å™¨æµ‹é‡å»¶æ—¶æ—¶é—´ =420ns+ (delay_num-1) * 130ns ï¼‰
   * @retval None
   */
 void ws281x_delay(unsigned int delay_num)
@@ -44,18 +58,18 @@ void ws281x_delay(unsigned int delay_num)
   while(delay_num--);   
 }
 /**
-  * @brief  ¸ù¾İWS281xĞ¾Æ¬Ê±ĞòÍ¼±àĞ´µÄ·¢ËÍ0Âë£¬1Âë£RRESETÂëµÄº¯Êı
+  * @brief  æ ¹æ®WS281xèŠ¯ç‰‡æ—¶åºå›¾ç¼–å†™çš„å‘é€0ç ï¼Œ1ç î–˜RESETç çš„å‡½æ•°
   * @param  
   * @retval None
   */
-void ws281x_sendLow(void)   //·¢ËÍ0Âë
+void ws281x_sendLow(void)   //å‘é€0ç 
 {
-   WS2812B_HIGH; WS2812B_HIGH;WS2812B_HIGH;//Ô¼0.250ns
-   WS2812B_LOW; //Ô¼0.250ns
+   WS2812B_HIGH; WS2812B_HIGH;WS2812B_HIGH;//çº¦0.250ns
+   WS2812B_LOW; //çº¦0.250ns
    ws281x_delay(2); //420+260=680
 }
 
-void ws281x_sendHigh(void)   //·¢ËÍ1Âë
+void ws281x_sendHigh(void)   //å‘é€1ç 
 {
   WS2812B_HIGH;
   ws281x_delay(2);
@@ -63,7 +77,7 @@ void ws281x_sendHigh(void)   //·¢ËÍ1Âë
 //  ws281x_delay(1);
 }
 
-void ws2811_Reset(void)        //·¢ËÍRESETÂë
+void ws2811_Reset(void)        //å‘é€RESETç 
 { 
   WS2812B_LOW; 
   ws281x_delay(1200);  
@@ -73,8 +87,8 @@ void ws2811_Reset(void)        //·¢ËÍRESETÂë
 
 
 /**
-  * @brief  ·¢ËÍµãÁÁÒ»¸öµÆµÄÊı¾İ£¨¼´24bit£©
-  * @param  dat£ºÑÕÉ«µÄ24Î»±àÂë
+  * @brief  å‘é€ç‚¹äº®ä¸€ä¸ªç¯çš„æ•°æ®ï¼ˆå³24bitï¼‰
+  * @param  datï¼šé¢œè‰²çš„24ä½ç¼–ç 
   * @retval None
   */
 void ws281x_sendOne(uint32_t dat)   
@@ -83,7 +97,7 @@ void ws281x_sendOne(uint32_t dat)
   unsigned char byte;
   for(i = 0; i <24; i++)
   {
-    byte = dat & (0x800000>>i);  //Î»²Ù×÷£¬¶ÁÈ¡datÊı¾İµÄ´Ó¸ßÎ»¿ªÊ¼Êı£¬µÚiÎ»,¸ßÎ»ÔÚÇ°
+    byte = dat & (0x800000>>i);  //ä½æ“ä½œï¼Œè¯»å–datæ•°æ®çš„ä»é«˜ä½å¼€å§‹æ•°ï¼Œç¬¬iä½,é«˜ä½åœ¨å‰
     if(byte == 0)
     {
       ws281x_sendLow();
@@ -95,14 +109,14 @@ void ws281x_sendOne(uint32_t dat)
   }
 }
 
-void ws2811_OFF_ONE(void)        //ÃğµÆ
+void ws2811_OFF_ONE(void)        //ç­ç¯
 {  
   ws281x_sendOne(0);
 }
 
 /**
-  * @brief  ·¢ËÍµãÁÁÒ»¸öµÆµÄÊı¾İ£¨¼´24bit£©
-  * @param  dat£ºÑÕÉ«µÄ24Î»±àÂë
+  * @brief  å‘é€ç‚¹äº®ä¸€ä¸ªç¯çš„æ•°æ®ï¼ˆå³24bitï¼‰
+  * @param  datï¼šé¢œè‰²çš„24ä½ç¼–ç 
   * @retval None
   */
 void ws281x_sendOneRGB(uint8_t r,uint8_t g,uint8_t b)   
@@ -115,7 +129,7 @@ void ws281x_sendOneRGB(uint8_t r,uint8_t g,uint8_t b)
 	{		
 		for(i= 0; i <8; i++)
 		{
-			byte = rgb[j] &(0x80>>i);  //Î»²Ù×÷£¬¶ÁÈ¡datÊı¾İµÄµÚiÎ»			
+			byte = rgb[j] &(0x80>>i);  //ä½æ“ä½œï¼Œè¯»å–datæ•°æ®çš„ç¬¬iä½			
 			if(byte == 0)
 			{
 				ws281x_sendLow();				
@@ -128,10 +142,56 @@ void ws281x_sendOneRGB(uint8_t r,uint8_t g,uint8_t b)
 	}
 }
 
+void ws2812b_show(void)
+{
+	uint16_t i;
+  for (i = 0; i < NUM_LEDS; i++)
+  {
+      ws281x_sendOneRGB(LED_Data[i][0], LED_Data[i][1], LED_Data[i][2]);
+  }
+}
+
+/**
+ * @brief ç”ŸæˆWS2812B LEDçš„å½©è™¹å¾ªç¯æ•ˆæœã€‚
+ * 
+ * è¯¥å‡½æ•°åœ¨WS2812B LEDä¸Šå¾ªç¯æ˜¾ç¤ºå½©è™¹çš„æ‰€æœ‰é¢œè‰²ã€‚
+ * å®ƒé€šè¿‡é¢œè‰²è½®çš„5ä¸ªå¾ªç¯è¿­ä»£ï¼Œæ›´æ–°æ¡å¸¦ä¸­æ¯ä¸ªLEDçš„é¢œè‰²ã€‚
+ * æ¯ä¸ªLEDçš„é¢œè‰²ç”±å…¶åœ¨é¢œè‰²è½®ä¸Šçš„ä½ç½®å†³å®šï¼Œè¯¥ä½ç½®åŸºäºå½“å‰è¿­ä»£å’ŒLEDçš„æ€»æ•°è®¡ç®—ã€‚
+ * 
+ * @param wait æ¯æ¬¡é¢œè‰²æ›´æ–°ä¹‹é—´çš„å»¶è¿Ÿæ—¶é—´ï¼ˆæ¯«ç§’ï¼‰ã€‚
+ */
+void rainbowCycle(uint8_t wait)
+{
+    uint16_t i, j;
+
+    for (j = 0; j < 256 * 5; j++) // 5 cycles of all colors on the wheel
+    {
+        for (i = 0; i < NUM_LEDS; i++)
+        {
+            uint16_t wheelPos = (i * 256 / NUM_LEDS + j) & 255;
+            if (wheelPos < 85)
+            {
+                ws2812b_setColor(wheelPos * 3, 255 - wheelPos * 3, 0, i);
+            }
+            else if (wheelPos < 170)
+            {
+                wheelPos -= 85;
+                ws2812b_setColor(255 - wheelPos * 3, 0, wheelPos * 3, i);
+            }
+            else
+            {
+                wheelPos -= 170;
+                ws2812b_setColor(0, wheelPos * 3, 255 - wheelPos * 3, i);
+            }
+        }
+        ws2812b_show();
+        Delay_ms_SysTick(200);
+    }
+}
 
 
 /**
-  * @brief  ºôÎüµÆĞ§¹ûÑİÊ¾
+  * @brief  å‘¼å¸ç¯æ•ˆæœæ¼”ç¤º
   * @param   
   * @retval None
 **/
@@ -140,9 +200,9 @@ void RGB_Breath(void)
     int16_t i, j, k;  
     uint8_t Rdata, Gdata, Bdata;  
     double rate;  
-    for (j = 0; j < 1; j++) // Ñ­»·ËÄÖÖÑÕÉ«  
+    for (j = 0; j < 1; j++) // å¾ªç¯å››ç§é¢œè‰²  
     {  
-        // ÎüÆø¹ı³Ì  
+        // å¸æ°”è¿‡ç¨‹  
         for (k = 0; k < 100; k++)  
         {  
             rate =  ((double)k / (double)255);  
@@ -153,9 +213,9 @@ void RGB_Breath(void)
             {  
                 ws281x_sendOneRGB(Rdata, Gdata, Bdata);  
             }  
-            ws281x_delay(60000); ws281x_delay(60000); ws281x_delay(60000); ws281x_delay(60000);  //Ò»¸ö60000Ô¼7.8ms
+            ws281x_delay(60000); ws281x_delay(60000); ws281x_delay(60000); ws281x_delay(60000);  //ä¸€ä¸ª60000çº¦7.8ms
         } 
-         // ºôÆø¹ı³Ì 				
+         // å‘¼æ°”è¿‡ç¨‹ 				
 				 for (k = 100; k >0; k--)  
         {  
             rate =  ((double)k / (double)255);  
