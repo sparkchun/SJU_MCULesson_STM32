@@ -278,26 +278,39 @@ void HardWare_Init(void)
 
 int main(void)
 {	
+	uint8_t i=0,k;
 	HardWare_Init(); 		
 	Delay(0x5FFFFF);Delay(0x5FFFFF);   
 	Usart_SendString(USART1,"BOOT OK!\n");//启动，串口输出信息 
 	printf("Print from 'printf '.\n"); 
-	SendString_Seg7("01234567890ABCDEFHLNU0-",20);//数码管轮流显示各个字符
-	//SendString_Seg7("0 1 2 3 4 5 6 7 8 9 0 a b c d e f h l n u o - . ",20);
-	
+	//SendString_Seg7("01234567890ABCDEFHLNU0-",20);//数码管轮流显示各个字符
+	SendString_Seg7("01234567890ABCDEFHLNU0-",10);//数码管轮流显示各个字符
+//	//SendString_Seg7("0 1 2 3 4 5 6 7 8 9 0 a b c d e f h l n u o - . ",20);
+ 	k='3';
+////	for(i=0;i<10;i++)
+////	{
+////				displayCharacter(k+i);
+////				Delay_ms_SysTick(1000);
+////	}
+ 	 //displayCharacter(k+1);displayCharacter(k+2);displayCharacter(k+3);displayCharacter(k+4);
+	displayString("0123");
 	while (1)
-	{	       
-			Test_LED();        // 测试LED灯 
-			Test_Buzzer();  	 // 蜂鸣器测试
-			Test_LRA();        // 测试线性马达
-			Test_7seg();       // 测试七段数码管
-			LRA_Work();        //线性马达工作测试
-			Test_W2812B();     // 测试W2812B LED
-			RGB_Breath();      //W2812B LED呼吸灯效果测试
- 			  Test_1_Wire();     // 测试温度传感器,由UART口输出温湿度信息
+	{	 
+		 displayScrollString("HELLOWORD",300);Delay_ms_SysTick(1000);
+		  // debugCharacter('0',1);Delay_ms_SysTick(1000);
+ 		 //  testFontData(500);
+//				rainbowCycle(30);    
+//			Test_LED();        // 测试LED灯 
+//			Test_Buzzer();  	 // 蜂鸣器测试
+//			Test_LRA();        // 测试线性马达
+//			Test_7seg();       // 测试七段数码管
+//			LRA_Work();        //线性马达工作测试
+//			Test_W2812B();     // 测试W2812B LED
+//			RGB_Breath();      //W2812B LED呼吸灯效果测试
+// 			  Test_1_Wire();     // 测试温度传感器,由UART口输出温湿度信息
 		
 	//	LED_FLASH_SysTick_delay();两个二选一
-		LED_FLASH_SysyTick_INT();
+//		LED_FLASH_SysyTick_INT();
 			//输入读取测试
 		  // Test_KEY_Process();// 测试按键，不与其他测试项目同时运行
 			//Test_KEY();        // 测试按键，不与其他测试项目同时运行

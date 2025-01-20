@@ -1,4 +1,4 @@
-/**
+
   ******************************************************************************
   * @file    main.c
   * @author  SparkStudio
@@ -8,9 +8,9 @@
   ******************************************************************************
   * @attention
   *
-  * ÊµÑéÆ½Ì¨:SJU_EKB STM32 Ñ§Ï°°å 
-  * ÂÛÌ³    :
-  * ÌÔ±¦    : 
+  * Êµï¿½ï¿½Æ½Ì¨:SJU_EKB STM32 Ñ§Ï°ï¿½ï¿½ 
+  * ï¿½ï¿½Ì³    :
+  * ï¿½Ô±ï¿½    : 
   *
   ******************************************************************************
   */	
@@ -25,6 +25,8 @@
 #include "bsp_tim.h"
 #include "bsp_uart.h"
 #include "bsp_adc.h"
+
+
 #include "bsp_DHT11.h" 
 
 #include "hmi_driver.h"
@@ -32,19 +34,19 @@
 #include "cmd_queue.h"
 #include "cmd_process.h"
 
-// ¶¨Òå´íÎóÃ¶¾Ù,¸ù¾ÝÓ²¼þÊµ¼ÊÇé¿öÉ¾¼õ
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¶ï¿½ï¿½,ï¿½ï¿½ï¿½ï¿½Ó²ï¿½ï¿½Êµï¿½ï¿½ï¿½ï¿½ï¿½É¾ï¿½ï¿½
 typedef enum {
-    ERROR_NONE = 0x00,      // ÎÞ´íÎó
-    ERROR_DHT11 = 0x01,     // DHT11´«¸ÐÆ÷¹ÊÕÏ
-    ERROR_MOTOR = 0x02,     // µç»ú¹ÊÕÏ
-    ERROR_LIGHT_SENSOR = 0x04, // ¹âÃôµç×è¹ÊÕÏ
-    ERROR_OTHER = 0x08      // ÆäËû¹ÊÕÏ
+    ERROR_NONE = 0x00,      // ï¿½Þ´ï¿½ï¿½ï¿½
+    ERROR_DHT11 = 0x01,     // DHT11ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    ERROR_MOTOR = 0x02,     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    ERROR_LIGHT_SENSOR = 0x04, // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    ERROR_OTHER = 0x08      // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 } ErrorCode;
 
-// ¶¨ÒåÏµÍ³×´Ì¬
+// ï¿½ï¿½ï¿½ï¿½ÏµÍ³×´Ì¬
 typedef enum {
-    SYSTEM_NORMAL,  // ÏµÍ³Õý³£
-    SYSTEM_ALARM    // ÏµÍ³±¨¾¯
+    SYSTEM_NORMAL,  // ÏµÍ³ï¿½ï¿½ï¿½ï¿½
+    SYSTEM_ALARM    // ÏµÍ³ï¿½ï¿½ï¿½ï¿½
 } SystemState;
 
 
@@ -52,26 +54,26 @@ uint8_t HardError_Flag=0;
 
 uint16_t systick_flag=0;
 
-uint8_t Tim_1s_event_Flag=0; //1ÃëÖÜÆÚÄÚÊÂ¼þ±êÊ¶¡£×Ô¼º¿ÉÒÔÖØÐÂÈ¡Ãû
+uint8_t Tim_1s_event_Flag=0; //1ï¿½ë¶¨Ê±ï¿½Â¼ï¿½ï¿½ï¿½Ö¾Î»ï¿½ï¿½ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½
 
 /*************************/
-/**  ´ó²Ê´®¿ÚÆÁ±äÁ¿  **/
-uint8  cmd_buffer[CMD_MAX_SIZE];                                                     //Ö¸Áî»º´æ
+/**  ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½Ø±ï¿½ï¿½ï¿½  **/
+uint8  cmd_buffer[CMD_MAX_SIZE];     // Ö¸ï¿½î»ºï¿½ï¿½
 
 /**
-  * @brief  ×î´óÃë¼¶ÑÓÊ±º¯Êý
-  * @param  nCount ÑÓÊ±Êý  
+  * @brief  ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½
+  * @param  nCount ï¿½ï¿½Ê±Öµ  
   * @retval None
 **/
-void Delay(__IO uint32_t nCount)	 //¼òµ¥µÄÑÓÊ±º¯Êý
+void Delay(__IO uint32_t nCount)	 //ï¿½òµ¥µï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½
 {
 	for(; nCount != 0; nCount--);
 }
 
 
 /**
-  * @brief  us¼¶ÑÓÊ±º¯Êý
-  * @param  delay_num ÑÓÊ±Êý £¨72MÏµÍ³Ê±ÖÓ£¬Âß¼­·ÖÎöÒÇ²âÁ¿ÑÓÊ±Ê±¼ä´óÔ¼ =420ns+ (delay_num-1) * 130ns £©
+  * @brief  Î¢ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½
+  * @param  delay_num ï¿½ï¿½Ê±Öµ ï¿½ï¿½72MÏµÍ³Ê±ï¿½ï¿½ï¿½Â£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±Ê±ï¿½ï¿½Ô¼ =420ns+ (delay_num-1) * 130ns ï¿½ï¿½
   * @retval None
 **/
 
@@ -95,7 +97,7 @@ void LED_Flash_Task2(void)
 		LED7_OFF;
 }
 /**
-  * @brief  LEDÉÁË¸ÈÎÎñº¯Êý£ºLED4\LED6Í¬²½£¬LED5\LED7Í¬²½
+  * @brief  LEDï¿½ï¿½Ë¸ï¿½ï¿½ï¿½ï¿½LED4ï¿½ï¿½LED6Í¬Ê±ï¿½ï¿½Ë¸ï¿½ï¿½LED5ï¿½ï¿½LED7Í¬Ê±ï¿½ï¿½Ë¸
   * @param  None
   * @retval None
 **/
@@ -107,7 +109,7 @@ void LED_Flash(void)
 	Delay(0xfffff);
 }
 /**
-  * @brief  ·äÃùÆ÷ÈÎÎñº¯Êý£ºÏìÒ»Éù
+  * @brief  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   * @param  None
   * @retval None
 **/
@@ -119,17 +121,17 @@ void Buzzer_beep(void)
 	Delay(0xfffff);
 }
 /**
-  * @brief  while(1)ÖÐÑ­»·ÈÎÎñº¯Êý
+  * @brief  while(1)Ñ­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   * @param  None
   * @retval int
 **/
 void Loop_Task(void)
 {
-		LED_Flash();//LEDµÆÈÎÎñ
-		Buzzer_beep();//·äÃùÆ÷ÈÎÎñ
+		LED_Flash();//LEDï¿½ï¿½Ë¸
+		Buzzer_beep();//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 }
 /**
-* @brief  °´¼ükey1´¦ÀíÈÎÎñ:¿ØÖÆ·äÃùÆ÷ÏìµÎÒ»Éù
+* @brief  ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   * @param  None
   * @retval None
 **/
@@ -138,7 +140,7 @@ void Key1_Task()
 	Buzzer_beep();
 }
 /**
-* @brief  °´¼ükey2´¦ÀíÈÎÎñ:LEDÉÁÒ»ÏÂ
+* @brief  ï¿½ï¿½ï¿½ï¿½2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±:LEDï¿½ï¿½Ë¸
   * @param  None
   * @retval None
 **/
@@ -148,31 +150,29 @@ void Key2_Task()
 }
 
 /**
-* @brief  °´¼ükey1¡¢2Í¬Ê±°´ÏÂ´¦ÀíÈÎÎñ:LEDÉÁÒ»ÏÂ¡¢àÖÒ»Éù
-  * @param  None
-  * @retval None
+* @brief  ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½2Í¬Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±:LEDï¿½ï¿½Ë¸
+* @param  None
+* @retval None
 **/
 void KeyB_Task()
 {
-		LED_Flash();//LEDµÆÈÎÎñ
-		Buzzer_beep();//·äÃùÆ÷ÈÎÎñ
-	
+		LED_Flash(); // LEDï¿½ï¿½Ë¸
+		Buzzer_beep(); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 }
 
- /**
-  * @brief  °´¼üºóÂí´ïÕñ¶¯·´À¡µÄ´¦ÀíÈÎÎñ
+/**
+  * @brief  LRAï¿½ï¿½ï¿½Æºï¿½ï¿½ï¿½
   * @param  None
   * @retval None
 **/
 void LRA_FOR_KEY(void)
 {
-	LRA_ON;Delay(0x8ffff);
+	LRA_ON; Delay(0x8ffff);
 	LRA_OFF;
 }
 
-
 /**
-  * @brief  °´¼ü¼ì²â´¦ÀíÈÎÎñ
+  * @brief  Ñ­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   * @param  None
   * @retval None
 **/
@@ -180,37 +180,37 @@ void Loop_Task_KEY(void)
 {
 	switch(KeyScan())
 	{
-		case 0x01:LRA_FOR_KEY();Key1_Task();
+		case 0x01: LRA_FOR_KEY(); Key1_Task();
 			break;
-		case 0x02:LRA_FOR_KEY();Key2_Task();
+		case 0x02: LRA_FOR_KEY(); Key2_Task();
 			break;
-		case 0x03:LRA_FOR_KEY();KeyB_Task();
+		case 0x03: LRA_FOR_KEY(); KeyB_Task();
 			break;
 		default:
 			break;
 	}
 }
+
 /**
-  * @brief  LRAÏßÐÔÂí´ï²âÊÔ
+  * @brief  LRAï¿½ï¿½ï¿½Ôºï¿½ï¿½ï¿½
   * @param  None
   * @retval None
 **/
 void LRA_Test(void)
 {
-	LRA_ON;Delay(0x8ffff); 
-	LRA_OFF;Delay(0xfffff); 
+	LRA_ON; Delay(0x8ffff); 
+	LRA_OFF; Delay(0xfffff); 
 }
 
-
 /**
-  * @brief  ÊýÂë¹ÜÏÔÊ¾²âÊÔ£º0-9ÏÔÊ¾
+  * @brief  ï¿½ß¶ï¿½ï¿½ï¿½ï¿½ï¿½Ü²ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾0-9
   * @param  None
   * @retval None
 **/
 void Seg7_Test(void)
 {
 	uint8_t i;
-	for(i=0;i<10;i++)
+	for(i = 0; i < 10; i++)
 	{
 		SendTo_595(i);
 		Delay(0xfffff);
@@ -218,7 +218,7 @@ void Seg7_Test(void)
 }
 
 /**
-  * @brief  systick msÑÓÊ±²âÊÔ
+  * @brief  systick msï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½
   * @param  None
   * @retval None
 **/
@@ -231,164 +231,175 @@ void LED_Flash_SystickMsDelay(void)
 }
 void HMI_Process(void)
 {
-	  qsize  size = 0;   
-		size = queue_find_cmd(cmd_buffer,CMD_MAX_SIZE);                              //´Ó»º³åÇøÖÐ»ñÈ¡Ò»ÌõÖ¸Áî         
+    qsize size = 0;   
+    size = queue_find_cmd(cmd_buffer, CMD_MAX_SIZE);  // ï¿½ï¿½ï¿½Õ´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý²ï¿½È¡Ò»ï¿½ï¿½Ö¸ï¿½ï¿½         
 
-		if(size>0&&cmd_buffer[1]!=0x07)                                              //½ÓÊÕµ½Ö¸Áî £¬¼°ÅÐ¶ÏÊÇ·ñÎª¿ª»úÌáÊ¾
-		{                                                                           
-			ProcessMessage((PCTRL_MSG)cmd_buffer, size);                             //Ö¸Áî´¦Àí  
-		} 
+    if(size > 0 && cmd_buffer[1] != 0x07)  // ï¿½ï¿½ï¿½Õµï¿½Ö¸ï¿½ï¿½ï¿½Ò²ï¿½ï¿½Ç´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
+    {                                                                           
+        ProcessMessage((PCTRL_MSG)cmd_buffer, size);  // Ö¸ï¿½î´¦ï¿½ï¿½  
+    } 
 }
 
 /**
- * @brief ÎÂ¶È´«¸ÐÆ÷²âÊÔº¯Êý
- * @details ¶ÁÈ¡DHT11ºÍDS18B20µÄÎÂ¶ÈÊý¾Ý²¢Í¨¹ýUARTÉÏ´«
+ * @brief ï¿½Â¶È´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ôºï¿½ï¿½ï¿½
+ * @details ï¿½ï¿½È¡DHT11ï¿½ï¿½DS18B20ï¿½ï¿½ï¿½Â¶ï¿½ï¿½ï¿½ï¿½Ý²ï¿½Í¨ï¿½ï¿½UARTï¿½Ï´ï¿½
  */
 void Test_1_Wire(void)
 {		
 		DHT11_Data dht11_data ;
 		float TH_ds18b20;	
-    dht11_data = DHT11_Read(); // ¶ÁÈ¡DHT11ÎÂÊª¶ÈÊý¾Ý
+    dht11_data = DHT11_Read(); // ï¿½ï¿½È¡DHT11ï¿½ï¿½Êªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     printf("DTH11: H=%.1f%% T=%.1f , DATA=%d %d %d %d sum=%d check=%d\r\n", dht11_data.humidity, dht11_data.temperature,dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],	 dht11_data.sum, dht11_data.check);
 }
 
 /**
-  * @brief  Ó²¼þ³õÊ¼»¯º¯Êý
+ * @brief ï¿½Â¶È´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ôºï¿½ï¿½ï¿½
+ * @details ï¿½ï¿½È¡DHT11ï¿½ï¿½DS18B20ï¿½ï¿½ï¿½Â¶ï¿½ï¿½ï¿½ï¿½Ý²ï¿½Í¨ï¿½ï¿½UARTï¿½Ï´ï¿½
+ */
+void Test_1_Wire(void)
+{		
+		DHT11_Data dht11_data ;
+		float TH_ds18b20;	
+    dht11_data = DHT11_Read(); // ï¿½ï¿½È¡DHT11ï¿½ï¿½Êªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    printf("DTH11: H=%.1f%% T=%.1f , DATA=%d %d %d %d sum=%d check=%d\r\n", dht11_data.humidity, dht11_data.temperature,dht11_data.recdata[0], dht11_data.recdata[1], dht11_data.recdata[2], dht11_data.recdata[3],	 dht11_data.sum, dht11_data.check);
+}
+
+/**
+  * @brief  Ó²ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   * @param  None
   * @retval int
 **/
 void HW_Init(void)
 {
-  		DebugUsart_Config();                // ÅäÖÃµ÷ÊÔ´®¿Ú
+  		DebugUsart_Config();                // ï¿½ï¿½ï¿½Ãµï¿½ï¿½Ô´ï¿½ï¿½ï¿½
       printf("Init LED_GPIO......\r\n");
-   		LED_GPIO_Config();                  // LEDµÆ³õÊ¼»¯
+   		LED_GPIO_Config();                  // LEDï¿½Æ³ï¿½Ê¼ï¿½ï¿½
       printf("Init LED_GPIO_CONFIG Done.\r\n");
       printf("BUZZER_GPIO......\r\n");
-  		BUZZER_GPIO_Config();               // ·äÃùÆ÷³õÊ¼»¯
+  		BUZZER_GPIO_Config();               // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
       printf("BUZZER_GPIO_CONFIG Done.\r\n");
       printf("Init KEY_GPIO......\r\n");
-  		KEY_GPIO_Config();                  // °´¼ü³õÊ¼»¯
+  		KEY_GPIO_Config();                  // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
       printf("KEY_GPIO Init Done.\r\n");
       // printf("Initializing Key Interrupt GPIO...\n");
-      // KEY_INT_GPIO_Config();             // ³õÊ¼»¯°´¼üÖÐ¶ÏGPIO
+      // KEY_INT_GPIO_Config();             // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½GPIO
       // printf("Initializing LRA GPIO...\n");
-      // LRA_GPIO_Config();                  // ³õÊ¼»¯LRA I/O
+      // LRA_GPIO_Config();                  // ï¿½ï¿½Ê¼ï¿½ï¿½LRA I/O
       // printf("Initializing 7-Segment Display GPIO...\n");
       printf("Init Timer2 ......\r\n");
-      Tim_Config_NVIC_Init();             // ³õÊ¼»¯¶¨Ê±Æ÷
+      Tim_Config_NVIC_Init();             // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
       printf("Timer2 Initialized.\r\n");
       printf("Init ADC ......\r\n");
-      ADCx_Init();                        // ³õÊ¼»¯ADC
+      ADCx_Init();                        // ï¿½ï¿½Ê¼ï¿½ï¿½ADC
       printf("ADC Initialized.\r\n");
       printf("Init DHT11 GPIO ......\r\n");
-      DHT11_GPIO_Config();                // ³õÊ¼»¯DHT11´«¸ÐÆ÷GPIO
+      DHT11_GPIO_Config();                // ï¿½ï¿½Ê¼ï¿½ï¿½DHT11ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½GPIO
       printf("DHT11 GPIO Initialized.\r\n");
 }
+
 /**
-  * @brief  mainº¯Êý
+  * @brief  mainï¿½ï¿½ï¿½ï¿½
   * @param  None
   * @retval int
 **/
 int main(void)
 {
-	
-	
-  uint16_t ADCode ; //Ä£ÄâµçÑ¹¶ÔÓ¦µÄADCÖµ
+	uint16_t ADCode; // Ä£ï¿½ï¿½×ªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ADCÖµ
 	char buffer[100];
-	HW_Init();//Ó²¼þ³õÊ¼»¯
+	HW_Init(); // Ó²ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½
 	
-	//Çå¿Õ´®¿Ú½ÓÊÕ»º³åÇø                                                          
-  queue_reset();		
-
+	//ï¿½ï¿½Õ´ï¿½ï¿½Ú½ï¿½ï¿½Õ»ï¿½ï¿½ï¿½ï¿½ï¿½                                                          
+  queue_reset();  
+	
+	Seg7_Test();//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾	
+	USART_SendString(Debug_USARTx,"this is my first hello !\n");
+	printf(" \n");
 	while(1)
 	{   
-		 
-    HMI_Process();  //½ÓÊÕ´®¿ÚÆÁÊý¾Ý´¦Àí                                                                    
-      
-    ADCode = Read_ADC_Value(); //ÊÖ¶¯²éÑ¯¶ÁÈ¡ADC×ª»»½á¹û
-      
-    // ¼ÆËãÊµ¼ÊÊäÈëµçÑ¹
-    float voltage = ADCode * VOLTAGE_SCALE_FACTOR; // ¼ÆËãµçÑ¹Öµ
-		
-		// Ö±½ÓÊ¹ÓÃ printf Êä³ö
-    // printf("ADC Value: %u, Voltage: %.3f V\r\n", ADCode, voltage);
-		Test_1_Wire();	
-		SysTick_Delay_ms(1000);
+		HMI_Process();  // ï¿½ï¿½ï¿½ï¿½HMIï¿½ï¿½ï¿½ï¿½                                                                    
+		ADCode = Read_ADC_Value(); // ï¿½ï¿½È¡ADC×ªï¿½ï¿½Öµ
+		// ï¿½ï¿½ï¿½ï¿½Êµï¿½Êµï¿½Ñ¹
+		float voltage = ADCode * VOLTAGE_SCALE_FACTOR; // ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¹	
 
+		// Ê¹ï¿½ï¿½sprintfï¿½ï¿½Ê½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½Ð´ï¿½ï¿½buffer
+		sprintf((char*)buffer, "ADCode: %u, V= %.3f V\n", ADCode, voltage);
+		SetTextValue(0, 11, buffer);		// 11ï¿½Å¿Ø¼ï¿½ï¿½ï¿½Ê¾ADCÖµ
+		SetTextInt32(0, 1, ADCode, 0, 0); // 1ï¿½Å¿Ø¼ï¿½ï¿½ï¿½Ê¾ADCÖµ
+		SetTextFloat(0, 4, voltage, 3, 1); // 4ï¿½Å¿Ø¼ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½Ñ¹Öµ
+		SetMeterValue(0, 13, voltage * 1000);  
+		SysTick_Delay_ms(200);
 	}
 }
 
-
-
 /*! 
-*  \brief  ÏûÏ¢´¦ÀíÁ÷³Ì
-*  \param msg ´ý´¦ÀíÏûÏ¢
-*  \param size ÏûÏ¢³¤¶È
+*  \brief  ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+*  \param msg ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
+*  \param size ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½
 */
-void ProcessMessage( PCTRL_MSG msg, uint16 size )
+void ProcessMessage(PCTRL_MSG msg, uint16 size)
 {
-    uint8 cmd_type = msg->cmd_type;                                                  //Ö¸ÁîÀàÐÍ
-    uint8 ctrl_msg = msg->ctrl_msg;                                                  //ÏûÏ¢µÄÀàÐÍ
-    uint8 control_type = msg->control_type;                                          //¿Ø¼þÀàÐÍ
-    uint16 screen_id = PTR2U16(&msg->screen_id);                                     //»­ÃæID
-    uint16 control_id = PTR2U16(&msg->control_id);                                   //¿Ø¼þID
-    uint32 value = PTR2U32(msg->param);                                              //ÊýÖµ
-
+    uint8 cmd_type = msg->cmd_type;                    // Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    uint8 ctrl_msg = msg->ctrl_msg;                    // ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½
+    uint8 control_type = msg->control_type;            // ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½ï¿½
+    uint16 screen_id = PTR2U16(&msg->screen_id);      // ï¿½ï¿½ï¿½ï¿½ID
+    uint16 control_id = PTR2U16(&msg->control_id);     // ï¿½Ø¼ï¿½ID
+    uint32 value = PTR2U32(msg->param);                // ï¿½ï¿½ï¿½ï¿½Öµ
 
     switch(cmd_type)
     {  
-    case NOTIFY_TOUCH_PRESS:                                                        //´¥ÃþÆÁ°´ÏÂ
-    case NOTIFY_TOUCH_RELEASE:                                                      //´¥ÃþÆÁËÉ¿ª
-        NotifyTouchXY(cmd_buffer[1],PTR2U16(cmd_buffer+2),PTR2U16(cmd_buffer+4)); 
+    case NOTIFY_TOUCH_PRESS:                          // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    case NOTIFY_TOUCH_RELEASE:                        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É¿ï¿½
+        NotifyTouchXY(cmd_buffer[1], PTR2U16(cmd_buffer + 2), PTR2U16(cmd_buffer + 4)); 
         break;                                                                    
-    case NOTIFY_WRITE_FLASH_OK:                                                     //Ð´FLASH³É¹¦
+    case NOTIFY_WRITE_FLASH_OK:                       // Ð´FLASHï¿½É¹ï¿½
         NotifyWriteFlash(1);                                                      
         break;                                                                    
-    case NOTIFY_WRITE_FLASH_FAILD:                                                  //Ð´FLASHÊ§°Ü
+    case NOTIFY_WRITE_FLASH_FAILD:                    // Ð´FLASHÊ§ï¿½ï¿½
         NotifyWriteFlash(0);                                                      
         break;                                                                    
-    case NOTIFY_READ_FLASH_OK:                                                      //¶ÁÈ¡FLASH³É¹¦
-        NotifyReadFlash(1,cmd_buffer+2,size-6);                                     //È¥³ýÖ¡Í·Ö¡Î²
+    case NOTIFY_READ_FLASH_OK:                        // ï¿½ï¿½È¡FLASHï¿½É¹ï¿½
+        NotifyReadFlash(1, cmd_buffer + 2, size - 6);       // È¥ï¿½ï¿½Ö¡Í·Ö¡Î²
         break;                                                                    
-    case NOTIFY_READ_FLASH_FAILD:                                                   //¶ÁÈ¡FLASHÊ§°Ü
-        NotifyReadFlash(0,0,0);                                                   
+    case NOTIFY_READ_FLASH_FAILD:                     // ï¿½ï¿½È¡FLASHÊ§ï¿½ï¿½
+        NotifyReadFlash(0, 0, 0);                                                   
         break;                                                                    
-    case NOTIFY_READ_RTC:                                                           //¶ÁÈ¡RTCÊ±¼ä
-        NotifyReadRTC(cmd_buffer[2],cmd_buffer[3],cmd_buffer[4],cmd_buffer[5],cmd_buffer[6],cmd_buffer[7],cmd_buffer[8]);
+    case NOTIFY_READ_RTC:                             // ï¿½ï¿½È¡RTCÊ±ï¿½ï¿½
+        NotifyReadRTC(cmd_buffer[2], cmd_buffer[3], cmd_buffer[4], cmd_buffer[5],
+                     cmd_buffer[6], cmd_buffer[7], cmd_buffer[8]);
         break;
     case NOTIFY_CONTROL:
         {
-            if(ctrl_msg==MSG_GET_CURRENT_SCREEN)                                    //»­ÃæID±ä»¯Í¨Öª
+            if(ctrl_msg == MSG_GET_CURRENT_SCREEN)      // ï¿½ï¿½ï¿½ï¿½IDï¿½ä»¯Í¨Öª
             {
-                NotifyScreen(screen_id);                                            //»­ÃæÇÐ»»µ÷¶¯µÄº¯Êý
+                NotifyScreen(screen_id);               // ï¿½ï¿½ï¿½ï¿½ï¿½Ð»ï¿½Í¨Öªï¿½ï¿½ï¿½ï¿½
             }
             else
             {
                 switch(control_type)
                 {
-                case kCtrlButton:                                                   //°´Å¥¿Ø¼þ
-                    NotifyButton(screen_id,control_id,msg->param[1]);                  
+                case kCtrlButton:                     // ï¿½ï¿½Å¥ï¿½Ø¼ï¿½
+                    NotifyButton(screen_id, control_id, msg->param[1]);                  
                     break;                                                             
-                case kCtrlText:                                                     //ÎÄ±¾¿Ø¼þ
-                    NotifyText(screen_id,control_id,msg->param);                       
+                case kCtrlText:                       // ï¿½Ä±ï¿½ï¿½Ø¼ï¿½
+                    NotifyText(screen_id, control_id, msg->param);                       
                     break;                                                             
-                case kCtrlProgress:                                                 //½ø¶ÈÌõ¿Ø¼þ
-                    NotifyProgress(screen_id,control_id,value);                        
+                case kCtrlProgress:                   // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½
+                    NotifyProgress(screen_id, control_id, value);                        
                     break;                                                             
-                case kCtrlSlider:                                                   //»¬¶¯Ìõ¿Ø¼þ
-                    NotifySlider(screen_id,control_id,value);                          
+                case kCtrlSlider:                     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½
+                    NotifySlider(screen_id, control_id, value);                          
                     break;                                                             
-                case kCtrlMeter:                                                    //ÒÇ±í¿Ø¼þ
-                    NotifyMeter(screen_id,control_id,value);                           
+                case kCtrlMeter:                      // ï¿½Ç±ï¿½ï¿½Ø¼ï¿½
+                    NotifyMeter(screen_id, control_id, value);                           
                     break;                                                             
-                case kCtrlMenu:                                                     //²Ëµ¥¿Ø¼þ
-                    NotifyMenu(screen_id,control_id,msg->param[0],msg->param[1]);      
+                case kCtrlMenu:                       // ï¿½Ëµï¿½ï¿½Ø¼ï¿½
+                    NotifyMenu(screen_id, control_id, msg->param[0], msg->param[1]);      
                     break;                                                              
-                case kCtrlSelector:                                                 //Ñ¡Ôñ¿Ø¼þ
-                    NotifySelector(screen_id,control_id,msg->param[0]);                
+                case kCtrlSelector:                   // Ñ¡ï¿½ï¿½Ø¼ï¿½
+                    NotifySelector(screen_id, control_id, msg->param[0]);                
                     break;                                                              
-                case kCtrlRTC:                                                      //µ¹¼ÆÊ±¿Ø¼þ
-                    NotifyTimer(screen_id,control_id);
+                case kCtrlRTC:                        // Ê±ï¿½ï¿½Ø¼ï¿½
+                    NotifyTimer(screen_id, control_id);
                     break;
                 default:
                     break;
@@ -396,7 +407,7 @@ void ProcessMessage( PCTRL_MSG msg, uint16 size )
             } 
             break;  
         } 
-    case NOTIFY_HandShake:                                                          //ÎÕÊÖÍ¨Öª                                                     
+    case NOTIFY_HandShake:                            // ï¿½ï¿½ï¿½ï¿½Í¨Öª                                                     
         NOTIFYHandShake();
         break;
     default:
@@ -404,180 +415,187 @@ void ProcessMessage( PCTRL_MSG msg, uint16 size )
     }
 }
 
-
 /*! 
-*  \brief  ÎÕÊÖÍ¨Öª
+*  \brief  ï¿½ï¿½ï¿½ï¿½Í¨Öª
 */
 void NOTIFYHandShake()
 {
-   SetButtonValue(3,2,1);
+   SetButtonValue(3, 2, 1);
 }
 
 /*! 
-*  \brief  »­ÃæÇÐ»»Í¨Öª
-*  \details  µ±Ç°»­Ãæ¸Ä±äÊ±(»òµ÷ÓÃGetScreen)£¬Ö´ÐÐ´Ëº¯Êý
-*  \param screen_id µ±Ç°»­ÃæID
+*  \brief  ï¿½Ð»ï¿½ï¿½ï¿½Ä»Í¨Öª
+*  \details  ï¿½Ð»ï¿½Ç°ï¿½ï¿½Ä»ï¿½Ä²ï¿½ï¿½ï¿½(ï¿½Ð»ï¿½ï¿½ï¿½Ä»)Ê±Ö´ï¿½Ð´Ëºï¿½ï¿½ï¿½
+*  \param screen_id ï¿½Ð»ï¿½Ç°ï¿½ï¿½Ä»ID
 */
 void NotifyScreen(uint16 screen_id)
 {
-    //TODO: Ìí¼ÓÓÃ»§´úÂë
+    //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½Ð»ï¿½ï¿½ï¿½Ä»ï¿½ï¿½ï¿½ß¼ï¿½
 }
 
 /*! 
-*  \brief  ´¥Ãþ×ø±êÊÂ¼þÏìÓ¦
-*  \param press 1°´ÏÂ´¥ÃþÆÁ£¬3ËÉ¿ª´¥ÃþÆÁ
-*  \param x x×ø±ê
-*  \param y y×ø±ê
+*  \brief  ï¿½ï¿½ï¿½ï¿½Í¨Öª
+*  \param press 1ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½Â£ï¿½0ï¿½ï¿½Ê¾ï¿½É¿ï¿½
+*  \param x xï¿½ï¿½ï¿½ï¿½
+*  \param y yï¿½ï¿½ï¿½ï¿½
 */
-void NotifyTouchXY(uint8 press,uint16 x,uint16 y)
+void NotifyTouchXY(uint8 press, uint16 x, uint16 y)
 { 
-    //TODO: Ìí¼ÓÓÃ»§´úÂë
+    //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â¼ï¿½
 }
 
-
 /*! 
-*  \brief  ¸üÐÂÊý¾Ý
-*  ×¢Òâ£ºÈô´®¿ÚÆÁÃ»ÓÐRTC ÇëÏÈ¿´ÏÂ¹¤³Ì»­ÃæID£¬¶ÔÓ¦¹¤¹¦ÄÜ»­ÃæµÄ±àºÅÓëÏÂÃæÊý¾ÝË¢ÐÂµÄÒ»ÖÂ
+*  \brief  ï¿½ï¿½ï¿½ï¿½UI
+*  ×¢ï¿½Í£ï¿½ï¿½ï¿½ï¿½ï¿½UIÊ±ï¿½ï¿½Òªï¿½ï¿½ï¿½Ýµï¿½Ç°×´Ì¬Ë¢ï¿½Â½ï¿½ï¿½ï¿½
 */ 
 void UpdateUI()
 {
-  //TODO: Ìí¼ÓÓÃ»§´úÂë
+  //TODO: ï¿½ï¿½ï¿½ï¿½UIï¿½ß¼ï¿½
 }
 
-
 /*! 
-*  \brief  °´Å¥¿Ø¼þÍ¨Öª
-*  \details  µ±°´Å¥×´Ì¬¸Ä±ä(»òµ÷ÓÃGetControlValue)Ê±£¬Ö´ÐÐ´Ëº¯Êý
-*  \param screen_id »­ÃæID
-*  \param control_id ¿Ø¼þID
-*  \param state °´Å¥×´Ì¬£º0µ¯Æð£¬1°´ÏÂ
+*  \brief  ï¿½ï¿½Å¥×´Ì¬Í¨Öª
+*  \details  ï¿½ï¿½Å¥×´Ì¬ï¿½ä»¯Ê±Ö´ï¿½Ð´Ëºï¿½ï¿½ï¿½
+*  \param screen_id ï¿½ï¿½Ä»ID
+*  \param control_id ï¿½Ø¼ï¿½ID
+*  \param state ï¿½ï¿½Å¥×´Ì¬ 0ï¿½ï¿½Ê¾ï¿½É¿ï¿½ï¿½ï¿½1ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½
 */
-void NotifyButton(uint16 screen_id, uint16 control_id, uint8  state)
+void NotifyButton(uint16 screen_id, uint16 control_id, uint8 state)
 { 
-  //TODO: Ìí¼ÓÓÃ»§´úÂë  
-		
+  static unsigned char btn_cnt = 0;
+  //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å¥×´Ì¬ï¿½ä»¯  
+	if(screen_id == 0)
+  {
+      if(control_id == 3 && state == 1)
+      {
+        SetTextInt32(0, 7, ++btn_cnt, 0, 0);
+      }
+      if(control_id == 9 && state == 1)
+      {
+        SetTextInt32(0, 7, --btn_cnt, 0, 0);
+      }
+  }	
 }
 
 /*! 
-*  \brief  ÎÄ±¾¿Ø¼þÍ¨Öª
-*  \details  µ±ÎÄ±¾Í¨¹ý¼üÅÌ¸üÐÂ(»òµ÷ÓÃGetControlValue)Ê±£¬Ö´ÐÐ´Ëº¯Êý
-*  \details  ÎÄ±¾¿Ø¼þµÄÄÚÈÝÒÔ×Ö·û´®ÐÎÊ½ÏÂ·¢µ½MCU£¬Èç¹ûÎÄ±¾¿Ø¼þÄÚÈÝÊÇ¸¡µãÖµ£¬
-*  \details  ÔòÐèÒªÔÚ´Ëº¯ÊýÖÐ½«ÏÂ·¢×Ö·û´®ÖØÐÂ×ª»Ø¸¡µãÖµ¡£
-*  \param screen_id »­ÃæID
-*  \param control_id ¿Ø¼þID
-*  \param str ÎÄ±¾¿Ø¼þÄÚÈÝ
+*  \brief  Ñ¡ï¿½ï¿½Ø¼ï¿½Í¨Öª
+*  \details  Ñ¡ï¿½ï¿½Ø¼ï¿½×´Ì¬ï¿½ä»¯Ê±Ö´ï¿½Ð´Ëºï¿½ï¿½ï¿½
+*  \param screen_id ï¿½ï¿½Ä»ID
+*  \param control_id ï¿½Ø¼ï¿½ID
+*  \param str Ñ¡ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½
 */
 void NotifyText(uint16 screen_id, uint16 control_id, uint8 *str)
 {
-    if(screen_id==4)                                                                
+    if(screen_id == 4)                                                                
     {                                                                            
-        int32 value=0;                                                            
-        sscanf(str,"%ld",&value);                                                    //°Ñ×Ö·û´®×ª»»ÎªÕûÊý 
-		}                                                                  
+        int32 value = 0;                                                            
+        sscanf(str, "%ld", &value);   
+		// ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½Öµ 
+	}                                                                  
 }                                                                                
 
 /*!                                                                              
-*  \brief  ½ø¶ÈÌõ¿Ø¼þÍ¨Öª                                                       
-*  \details  µ÷ÓÃGetControlValueÊ±£¬Ö´ÐÐ´Ëº¯Êý                                  
-*  \param screen_id »­ÃæID                                                      
-*  \param control_id ¿Ø¼þID                                                     
+*  \brief  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½Í¨Öª                                                       
+*  \details  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½×´Ì¬ï¿½ä»¯Ê±Ö´ï¿½Ð´Ëºï¿½ï¿½ï¿½                                  
+*  \param screen_id ï¿½ï¿½Ä»ID                                                      
+*  \param control_id ï¿½Ø¼ï¿½ID                                                     
 *  \param value Öµ                                                              
 */                                                                              
 void NotifyProgress(uint16 screen_id, uint16 control_id, uint32 value)           
 {  
-  //TODO: Ìí¼ÓÓÃ»§´úÂë
+  //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½ß¼ï¿½
 }                                                                                
 
 /*!                                                                              
-*  \brief  »¬¶¯Ìõ¿Ø¼þÍ¨Öª                                                       
-*  \details  µ±»¬¶¯Ìõ¸Ä±ä(»òµ÷ÓÃGetControlValue)Ê±£¬Ö´ÐÐ´Ëº¯Êý                  
-*  \param screen_id »­ÃæID                                                      
-*  \param control_id ¿Ø¼þID                                                     
+*  \brief  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½Í¨Öª                                                       
+*  \details  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½×´Ì¬ï¿½ä»¯Ê±Ö´ï¿½Ð´Ëºï¿½ï¿½ï¿½                  
+*  \param screen_id ï¿½ï¿½Ä»ID                                                      
+*  \param control_id ï¿½Ø¼ï¿½ID                                                     
 *  \param value Öµ                                                              
 */                                                                              
 void NotifySlider(uint16 screen_id, uint16 control_id, uint32 value)             
 {                                                             
-  //TODO: Ìí¼ÓÓÃ»§´úÂë
+  //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½ß¼ï¿½
 }
 
 /*! 
-*  \brief  ÒÇ±í¿Ø¼þÍ¨Öª
-*  \details  µ÷ÓÃGetControlValueÊ±£¬Ö´ÐÐ´Ëº¯Êý
-*  \param screen_id »­ÃæID
-*  \param control_id ¿Ø¼þID
+*  \brief  ï¿½Ç±ï¿½ï¿½Ø¼ï¿½Í¨Öª
+*  \details  ï¿½Ç±ï¿½ï¿½Ø¼ï¿½×´Ì¬ï¿½ä»¯Ê±Ö´ï¿½Ð´Ëºï¿½ï¿½ï¿½
+*  \param screen_id ï¿½ï¿½Ä»ID
+*  \param control_id ï¿½Ø¼ï¿½ID
 *  \param value Öµ
 */
 void NotifyMeter(uint16 screen_id, uint16 control_id, uint32 value)
 {
-    //TODO: Ìí¼ÓÓÃ»§´úÂë
+    //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½Ç±ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½ß¼ï¿½
 }
 
 /*! 
-*  \brief  ²Ëµ¥¿Ø¼þÍ¨Öª
-*  \details  µ±²Ëµ¥Ïî°´ÏÂ»òËÉ¿ªÊ±£¬Ö´ÐÐ´Ëº¯Êý
-*  \param screen_id »­ÃæID
-*  \param control_id ¿Ø¼þID
-*  \param item ²Ëµ¥ÏîË÷Òý
-*  \param state °´Å¥×´Ì¬£º0ËÉ¿ª£¬1°´ÏÂ
+*  \brief  ï¿½Ëµï¿½ï¿½Ø¼ï¿½Í¨Öª
+*  \details  ï¿½Ëµï¿½ï¿½Ø¼ï¿½×´Ì¬ï¿½ä»¯Ê±Ö´ï¿½Ð´Ëºï¿½ï¿½ï¿½
+*  \param screen_id ï¿½ï¿½Ä»ID
+*  \param control_id ï¿½Ø¼ï¿½ID
+*  \param item ï¿½Ëµï¿½ï¿½ï¿½
+*  \param state ï¿½ï¿½Å¥×´Ì¬ 0ï¿½ï¿½Ê¾ï¿½É¿ï¿½ï¿½ï¿½1ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½
 */
 void NotifyMenu(uint16 screen_id, uint16 control_id, uint8 item, uint8 state)
 {
-    //TODO: Ìí¼ÓÓÃ»§´úÂë
+    //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½ß¼ï¿½
 }
 
 /*! 
-*  \brief  Ñ¡Ôñ¿Ø¼þÍ¨Öª
-*  \details  µ±Ñ¡Ôñ¿Ø¼þ±ä»¯Ê±£¬Ö´ÐÐ´Ëº¯Êý
-*  \param screen_id »­ÃæID
-*  \param control_id ¿Ø¼þID
-*  \param item µ±Ç°Ñ¡Ïî
+*  \brief  Ñ¡ï¿½ï¿½Ø¼ï¿½Í¨Öª
+*  \details  Ñ¡ï¿½ï¿½Ø¼ï¿½×´Ì¬ï¿½ä»¯Ê±Ö´ï¿½Ð´Ëºï¿½ï¿½ï¿½
+*  \param screen_id ï¿½ï¿½Ä»ID
+*  \param control_id ï¿½Ø¼ï¿½ID
+*  \param item ï¿½ï¿½Ç°Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½
 */
-void NotifySelector(uint16 screen_id, uint16 control_id, uint8  item)
+void NotifySelector(uint16 screen_id, uint16 control_id, uint8 item)
 {
-  //TODO: Ìí¼ÓÓÃ»§´úÂë
+  //TODO: ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½ß¼ï¿½
 }
 
 /*! 
-*  \brief  ¶¨Ê±Æ÷³¬Ê±Í¨Öª´¦Àí
-*  \param screen_id »­ÃæID
-*  \param control_id ¿Ø¼þID
+*  \brief  ï¿½ï¿½Ê±ï¿½ï¿½Í¨Öª
+*  \param screen_id ï¿½ï¿½Ä»ID
+*  \param control_id ï¿½Ø¼ï¿½ID
 */
 void NotifyTimer(uint16 screen_id, uint16 control_id)
 {
-  //TODO: Ìí¼ÓÓÃ»§´úÂë
+  //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½
 }
 
 /*! 
-*  \brief  ¶ÁÈ¡ÓÃ»§FLASH×´Ì¬·µ»Ø
-*  \param status 0Ê§°Ü£¬1³É¹¦
-*  \param _data ·µ»ØÊý¾Ý
-*  \param length Êý¾Ý³¤¶È
+*  \brief  ï¿½ï¿½È¡FLASH×´Ì¬Í¨Öª
+*  \param status 0ï¿½ï¿½Ê¾Ê§ï¿½Ü£ï¿½1ï¿½ï¿½Ê¾ï¿½É¹ï¿½
+*  \param _data ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+*  \param length ï¿½ï¿½ï¿½Ý³ï¿½ï¿½ï¿½
 */
-void NotifyReadFlash(uint8 status,uint8 *_data,uint16 length)
+void NotifyReadFlash(uint8 status, uint8 *_data, uint16 length)
 {
-    //TODO: Ìí¼ÓÓÃ»§´úÂë
+    //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¡FLASHï¿½ï¿½ï¿½ß¼ï¿½
 }
 
 /*! 
-*  \brief  Ð´ÓÃ»§FLASH×´Ì¬·µ»Ø
-*  \param status 0Ê§°Ü£¬1³É¹¦
+*  \brief  Ð´FLASH×´Ì¬Í¨Öª
+*  \param status 0ï¿½ï¿½Ê¾Ê§ï¿½Ü£ï¿½1ï¿½ï¿½Ê¾ï¿½É¹ï¿½
 */
 void NotifyWriteFlash(uint8 status)
 {
-    //TODO: Ìí¼ÓÓÃ»§´úÂë
+    //TODO: ï¿½ï¿½ï¿½ï¿½Ð´FLASHï¿½ï¿½ï¿½ß¼ï¿½
 }
 
 /*! 
-*  \brief  ¶ÁÈ¡RTCÊ±¼ä£¬×¢Òâ·µ»ØµÄÊÇBCDÂë
-*  \param year Äê£¨BCD£©
-*  \param month ÔÂ£¨BCD£©
-*  \param week ÐÇÆÚ£¨BCD£©
-*  \param day ÈÕ£¨BCD£©
-*  \param hour Ê±£¨BCD£©
-*  \param minute ·Ö£¨BCD£©
-*  \param second Ãë£¨BCD£©
+*  \brief  ï¿½ï¿½È¡RTCÊ±ï¿½ï¿½
+*  \param year ï¿½ê£¨BCDï¿½ë£©
+*  \param month ï¿½Â£ï¿½BCDï¿½ë£©
+*  \param week ï¿½ï¿½ï¿½Ú£ï¿½BCDï¿½ë£©
+*  \param day ï¿½Õ£ï¿½BCDï¿½ë£©
+*  \param hour Ê±ï¿½ï¿½BCDï¿½ë£©
+*  \param minute ï¿½Ö£ï¿½BCDï¿½ë£©
+*  \param second ï¿½ë£¨BCDï¿½ë£©
 */
-void NotifyReadRTC(uint8 year,uint8 month,uint8 week,uint8 day,uint8 hour,uint8 minute,uint8 second)
+void NotifyReadRTC(uint8 year, uint8 month, uint8 week, uint8 day, uint8 hour, uint8 minute, uint8 second)
 {
-  //TODO: Ìí¼ÓÓÃ»§´úÂë
+  //TODO: ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¡RTCï¿½ï¿½ï¿½ß¼ï¿½
 }

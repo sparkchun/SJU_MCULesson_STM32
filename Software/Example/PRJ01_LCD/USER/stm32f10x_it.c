@@ -606,30 +606,7 @@ void USART1_IRQHandler(void)
 	if(USART_GetITStatus(USART1, USART_IT_RXNE) != RESET)
  	{   			
       temp = USART_ReceiveData(USART1);  						//读取接收到的数据
-		  USART_SendData(USART1,temp); //将接收到的内容回复给UART，实现回显功能
-// 根据接收到的字符执行相应的操作
-			switch(temp)
-			{
-					case '1': 
-							// 当接收到字符 '1' 时，初始化 LED 状态并关闭蜂鸣器
-							LED_InitState(); // 初始化 LED 状态
-							BUZZER_OFF;      // 关闭蜂鸣器
-							break;          // 结束当前 case，跳出 switch
-
-					case '2': 
-							// 当接收到字符 '2' 时，关闭所有 LED 并开启蜂鸣器
-							LED_ALL_OFF();  // 关闭所有 LED
-							BUZZER_ON;      // 开启蜂鸣器
-							break;          // 结束当前 case，跳出 switch
-
-					case '3':
-							// 当接收到字符 '3' 时，不执行任何操作
-							break;          // 直接跳出 switch
-
-					default:
-							// 如果接收到的字符不在 '1'、'2'、'3' 中，什么都不做
-							break;          // 结束 switch
-			}
+	    queue_push(temp);
 	}
 }
 

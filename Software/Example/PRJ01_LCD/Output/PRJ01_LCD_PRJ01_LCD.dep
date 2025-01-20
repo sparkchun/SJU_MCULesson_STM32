@@ -1,4 +1,5 @@
 Dependencies for Project 'PRJ01_LCD', Target 'PRJ01_LCD': (DO NOT MODIFY !)
+<<<<<<< Updated upstream
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
 F (..\Libraries\CMSIS\startup\startup_stm32f10x_md.s)(0x677C7335)(--cpu Cortex-M3 -g --apcs=interwork -IC:\Users\sparkchun\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.3.0\Device\Include--pd "__UVISION_VERSION SETA 539" --pd "STM32F10X_MD SETA 1"--list ..\listings\startup_stm32f10x_md.lst --xref -o ..\output\startup_stm32f10x_md.o --depend ..\output\startup_stm32f10x_md.d)
 F (..\Libraries\CMSIS\core_cm3.c)(0x677C7335)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkchun\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.3.0\Device\Include-D__UVISION_VERSION="539" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\core_cm3.o --omf_browse ..\output\core_cm3.crf --depend ..\output\core_cm3.d)
@@ -384,3 +385,373 @@ I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x677C7335)
 I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x677C7335)
 I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x677C7335)
 I (..\Libraries\FWlib\inc\misc.h)(0x677C7335)
+=======
+CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARM_Compiler_5.06
+F (..\Libraries\CMSIS\startup\startup_stm32f10x_md.s)(0x6775F67C)(--cpu Cortex-M3 -g --apcs=interwork -IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include--pd "__UVISION_VERSION SETA 538" --pd "STM32F10X_MD SETA 1"--list ..\listings\startup_stm32f10x_md.lst --xref -o ..\output\startup_stm32f10x_md.o --depend ..\output\startup_stm32f10x_md.d)
+F (..\Libraries\CMSIS\core_cm3.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\core_cm3.o --omf_browse ..\output\core_cm3.crf --depend ..\output\core_cm3.d)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+F (..\Libraries\CMSIS\system_stm32f10x.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\system_stm32f10x.o --omf_browse ..\output\system_stm32f10x.crf --depend ..\output\system_stm32f10x.d)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)()
+F (..\Libraries\FWlib\src\misc.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\misc.o --omf_browse ..\output\misc.crf --depend ..\output\misc.d)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+F (..\Libraries\FWlib\src\stm32f10x_exti.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\stm32f10x_exti.o --omf_browse ..\output\stm32f10x_exti.crf --depend ..\output\stm32f10x_exti.d)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\Libraries\FWlib\src\stm32f10x_gpio.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\stm32f10x_gpio.o --omf_browse ..\output\stm32f10x_gpio.crf --depend ..\output\stm32f10x_gpio.d)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\Libraries\FWlib\src\stm32f10x_rcc.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\stm32f10x_rcc.o --omf_browse ..\output\stm32f10x_rcc.crf --depend ..\output\stm32f10x_rcc.d)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\Libraries\FWlib\src\stm32f10x_rtc.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\stm32f10x_rtc.o --omf_browse ..\output\stm32f10x_rtc.crf --depend ..\output\stm32f10x_rtc.d)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\Libraries\FWlib\src\stm32f10x_usart.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\stm32f10x_usart.o --omf_browse ..\output\stm32f10x_usart.crf --depend ..\output\stm32f10x_usart.d)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\Libraries\FWlib\src\stm32f10x_tim.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\stm32f10x_tim.o --omf_browse ..\output\stm32f10x_tim.crf --depend ..\output\stm32f10x_tim.d)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\Libraries\FWlib\src\stm32f10x_adc.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\stm32f10x_adc.o --omf_browse ..\output\stm32f10x_adc.crf --depend ..\output\stm32f10x_adc.d)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\USER\main.c)(0x67796806)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\main.o --omf_browse ..\output\main.crf --depend ..\output\main.d)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdio.h)(0x5E8E3CC2)
+I (..\BSP\bsp_led.h)(0x6775F67C)
+I (..\BSP\bsp_buzzer.h)(0x6775F67C)
+I (..\BSP\bsp_key.h)(0x6775F67C)
+I (..\BSP\bsp_lra.h)(0x6775F67C)
+I (..\BSP\bsp_seg7.h)(0x6775F67C)
+I (..\USER\systick.h)(0x6775F67C)
+I (..\USER\bsp_tim.h)(0x6775F67C)
+I (..\USER\bsp_uart.h)(0x6775F67C)
+I (..\BSP\bsp_adc.h)(0x67769625)
+I (..\BSP\DCHMI\hmi_driver.h)(0x5B6BF8E1)
+I (..\BSP\DCHMI\hmi_user_uart.h)(0x67762DC2)
+I (..\USER\stm32f10x_it.h)(0x6775F67C)
+I (..\BSP\DCHMI\cmd_queue.h)(0x5B2A3F83)
+I (..\BSP\DCHMI\cmd_process.h)(0x5B7CCEA1)
+F (..\USER\stm32f10x_it.c)(0x67795F24)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\stm32f10x_it.o --omf_browse ..\output\stm32f10x_it.crf --depend ..\output\stm32f10x_it.d)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+I (..\BSP\bsp_buzzer.h)(0x6775F67C)
+I (..\BSP\bsp_key.h)(0x6775F67C)
+I (..\USER\bsp_tim.h)(0x6775F67C)
+I (..\USER\bsp_uart.h)(0x6775F67C)
+I (..\BSP\bsp_led.h)(0x6775F67C)
+F (..\USER\stm32f10x_it.h)(0x6775F67C)()
+F (..\USER\systick.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\systick.o --omf_browse ..\output\systick.crf --depend ..\output\systick.d)
+I (..\USER\systick.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\USER\bsp_tim.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\bsp_tim.o --omf_browse ..\output\bsp_tim.crf --depend ..\output\bsp_tim.d)
+I (..\USER\bsp_tim.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\USER\bsp_uart.c)(0x67795FC6)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\bsp_uart.o --omf_browse ..\output\bsp_uart.crf --depend ..\output\bsp_uart.d)
+I (..\USER\bsp_uart.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdio.h)(0x5E8E3CC2)
+F (..\Doc\readme.txt)(0x6775F67C)()
+F (..\BSP\BSP_LED.C)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\bsp_led.o --omf_browse ..\output\bsp_led.crf --depend ..\output\bsp_led.d)
+I (..\BSP\bsp_led.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\BSP\BSP_Buzzer.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\bsp_buzzer.o --omf_browse ..\output\bsp_buzzer.crf --depend ..\output\bsp_buzzer.d)
+I (..\BSP\bsp_buzzer.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\BSP\BSP_KEY.C)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\bsp_key.o --omf_browse ..\output\bsp_key.crf --depend ..\output\bsp_key.d)
+I (..\BSP\bsp_key.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\BSP\BSP_LRA.C)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\bsp_lra.o --omf_browse ..\output\bsp_lra.crf --depend ..\output\bsp_lra.d)
+I (..\BSP\bsp_LRA.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\BSP\BSP_Seg7.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\bsp_seg7.o --omf_browse ..\output\bsp_seg7.crf --depend ..\output\bsp_seg7.d)
+I (..\BSP\bsp_seg7.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\BSP\BSP_ADC.c)(0x6775F67C)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\bsp_adc.o --omf_browse ..\output\bsp_adc.crf --depend ..\output\bsp_adc.d)
+I (..\BSP\bsp_adc.h)(0x67769625)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\BSP\DCHMI\cmd_queue.c)(0x67764904)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\cmd_queue.o --omf_browse ..\output\cmd_queue.crf --depend ..\output\cmd_queue.d)
+I (..\BSP\DCHMI\cmd_queue.h)(0x5B2A3F83)
+I (..\BSP\DCHMI\hmi_driver.h)(0x5B6BF8E1)
+I (..\BSP\DCHMI\hmi_user_uart.h)(0x67762DC2)
+I (..\USER\stm32f10x_it.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\BSP\DCHMI\hmi_driver.c)(0x5CAABF4D)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\hmi_driver.o --omf_browse ..\output\hmi_driver.crf --depend ..\output\hmi_driver.d)
+I (..\BSP\DCHMI\hmi_driver.h)(0x5B6BF8E1)
+I (..\BSP\DCHMI\hmi_user_uart.h)(0x67762DC2)
+I (..\USER\stm32f10x_it.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+F (..\BSP\DCHMI\hmi_user_uart.c)(0x5B7D0718)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I ..\Libraries\CMSIS\startup -I ..\Libraries\FWlib\inc -I ..\USER -I ..\Libraries\CMSIS -I ..\BSP -I ..\BSP\DCHMI-IC:\Users\sparkStudio\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include-D__UVISION_VERSION="538" -DSTM32F10X_MD -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ..\output\hmi_user_uart.o --omf_browse ..\output\hmi_user_uart.crf --depend ..\output\hmi_user_uart.d)
+I (..\BSP\DCHMI\hmi_user_uart.h)(0x67762DC2)
+I (..\USER\stm32f10x_it.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\core_cm3.h)(0x6775F67C)
+I (C:\Keil_v5\ARM\ARM_Compiler_5.06\include\stdint.h)(0x5E8E3CC2)
+I (..\Libraries\CMSIS\system_stm32f10x.h)(0x6775F67C)
+I (..\Libraries\CMSIS\stm32f10x_conf.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x6775F67C)
+I (..\Libraries\FWlib\inc\misc.h)(0x6775F67C)
+>>>>>>> Stashed changes
