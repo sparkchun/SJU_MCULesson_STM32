@@ -1,0 +1,11 @@
+<Resource>
+    <pages>
+        <page name="Screen0" id="0" />
+    </pages>
+    <images>
+        <image id="0" url="C:\Users\SPARKS~1\AppData\Local\Temp\slider_0_10.png" effect_width="294" effect_height="48" />
+        <image id="1" url="C:\Users\SPARKS~1\AppData\Local\Temp\cursor_0_0.png" effect_width="24" effect_height="24" />
+        <image id="2" url="C:\Users\SPARKS~1\AppData\Local\Temp\meter_0_13.png" effect_width="155" effect_height="155" />
+    </images>
+    <waves />
+</Resource>

@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "BSP_GPIO_WS2812B.C": "cpp",
+        "bsp_Seg7_HC595.C": "cpp",
+        "BSP__GPIO_WS2812B.C": "cpp",
+        "BSP_LED.C": "cpp"
+    }
+}
